@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "/Users/myles/Myles Coding/Dashboard Designer/my-app",
+  "configFile": null,
+  "mode": "development",
+  "pid": 4320,
+  "startTime": "darwin:Tue Dec 29 00:45:42 2026",
+  "urls": {
+    "local": [
+      "http://localhost:5173/"
+    ],
+    "network": []
+  }
+}
