@@ -1,0 +1,723 @@
+/* The widget frame, then the contents of each widget type.
+   Used by the editor canvas and the widget library. */
+
+/* ---------- Frame ---------- */
+.widget {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  grid-column: span var(--span, 12);
+  min-width: 0;
+  padding: var(--widget-padding, 18px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  transition: border-color 150ms;
+}
+
+.widget:hover {
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+.widget--plain {
+  background: transparent;
+}
+
+.widget__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 34px;
+  margin-bottom: 14px;
+}
+
+.widget__title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* A radio stretched over the widget: clicking anywhere selects it.
+   Controls inside the widget sit above it so they stay usable. */
+.widget__select {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.widget:has(> .widget__select:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 8px;
+}
+
+.widget :is(a, button, select, label):not(.chart__hit) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Text block / greeting ---------- */
+.greeting {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.greeting__title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.greeting__subtitle {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+.greeting__date {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-weight: 500;
+}
+
+.greeting__date .icon {
+  color: var(--accent);
+}
+
+.note {
+  display: grid;
+  gap: 10px;
+  color: var(--text-muted);
+}
+
+.note ul {
+  display: grid;
+  gap: 4px;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+/* ---------- Stats card ---------- */
+.stat {
+  --tone: var(--accent);
+
+  gap: 2px;
+  padding-bottom: 0;
+}
+
+.stat--green { --tone: var(--green); }
+.stat--orange { --tone: var(--orange); }
+
+.stat__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+}
+
+.stat__header h3 {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.stat__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--tone) 16%, transparent);
+  color: var(--tone);
+}
+
+.stat__value {
+  margin-top: 10px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.stat__change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+  color: var(--text-faint);
+  font-size: 13px;
+}
+
+.stat__change strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--green);
+  font-weight: 600;
+}
+
+.stat__change .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.stat__sparkline {
+  display: block;
+  width: calc(100% + 2 * var(--widget-padding, 18px));
+  height: 52px;
+  margin: auto calc(-1 * var(--widget-padding, 18px)) 0;
+  border-radius: 0 0 15px 15px;
+}
+
+.stat__sparkline .line {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.stat__sparkline .area {
+  fill: var(--tone);
+  opacity: 0.1;
+}
+
+/* ---------- Bar and line charts ---------- */
+.chart {
+  position: relative;
+  flex: 1;
+  min-height: 220px;
+  padding: 8px 0 28px 34px;
+}
+
+.chart__scale {
+  position: absolute;
+  inset: 8px 0 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.chart__scale li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 0;
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+.chart__scale li::before {
+  order: 1;
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  content: "";
+}
+
+.chart__scale span {
+  width: 22px;
+}
+
+.chart__plot,
+.chart__line {
+  position: absolute;
+  inset: 8px 0 28px 34px;
+}
+
+.chart__plot {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+
+.chart__line {
+  width: calc(100% - 34px);
+  height: calc(100% - 36px);
+  overflow: visible;
+}
+
+.chart__line polyline {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart__line polygon {
+  fill: var(--accent);
+  opacity: 0.1;
+}
+
+.chart__point {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.chart__bar {
+  width: min(28px, 60%);
+  height: var(--value);
+  border-radius: 4px 4px 0 0;
+  background: var(--accent-dim);
+  transition: background-color 150ms;
+}
+
+.chart__point--current .chart__bar,
+.chart__point:hover .chart__bar {
+  background: var(--accent);
+}
+
+.chart__dot {
+  position: absolute;
+  bottom: var(--value);
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  translate: 0 50%;
+}
+
+.chart__point--current .chart__dot,
+.chart__point:hover .chart__dot {
+  opacity: 1;
+}
+
+.chart__label {
+  position: absolute;
+  top: calc(100% + 8px);
+  color: var(--text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.chart__point--current .chart__label {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.chart__tooltip {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(var(--value) + 10px);
+  padding: 4px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface-raised);
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 150ms;
+}
+
+.chart__point:hover .chart__tooltip {
+  opacity: 1;
+}
+
+/* Hovering a column shows its value; clicking it still selects the widget. */
+.chart__hit {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  cursor: pointer;
+}
+
+/* ---------- Pie chart ---------- */
+.pie {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.pie__chart {
+  width: 148px;
+  flex: none;
+}
+
+.pie__chart circle {
+  fill: none;
+  stroke: var(--series);
+  stroke-width: 18;
+}
+
+.pie__chart text {
+  fill: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.pie__chart .pie__caption {
+  fill: var(--text-muted);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.pie__legend {
+  display: grid;
+  flex: 1;
+  gap: 10px;
+  min-width: 130px;
+}
+
+.pie__legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pie__legend li::before {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--series);
+  content: "";
+}
+
+.pie__legend strong {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+/* ---------- Task list ---------- */
+.tasks__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 50px;
+  border-top: 1px solid var(--border);
+}
+
+.tasks__item:has(:checked) .checkbox span {
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+
+/* ---------- Calendar ---------- */
+.calendar {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  table-layout: fixed;
+  text-align: center;
+}
+
+.calendar th {
+  padding-bottom: 6px;
+  color: var(--text-faint);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.calendar td {
+  height: 32px;
+  padding: 0;
+}
+
+.calendar .is-outside {
+  color: light-dark(#a3a8bb, #5c6179);
+}
+
+.calendar .has-event {
+  background: radial-gradient(circle at 50% 28px, var(--accent) 2px, transparent 2.5px);
+}
+
+.calendar [aria-current="date"] {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-solid);
+  color: #fff;
+  font-weight: 600;
+}
+
+.calendar-nav {
+  display: flex;
+  margin-right: -8px;
+}
+
+/* ---------- Progress bar ---------- */
+.progress__art {
+  display: block;
+  width: 100%;
+  height: 110px;
+  margin-bottom: 14px;
+}
+
+.progress__text {
+  margin-bottom: 14px;
+  color: var(--text-muted);
+}
+
+.progress__text strong {
+  display: block;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.progress__footer {
+  margin-top: auto;
+}
+
+.progress__footer .field__row {
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* ---------- Goal tracker ---------- */
+.goals {
+  display: grid;
+  gap: 16px;
+}
+
+.goals .field__row {
+  margin-bottom: 6px;
+}
+
+.goals .hint {
+  margin-top: 5px;
+}
+
+/* ---------- Habit tracker ---------- */
+.habits {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.habits th {
+  color: var(--text-faint);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.habits tbody th {
+  padding-right: 6px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 400;
+  text-align: left;
+}
+
+.habits td {
+  padding: 5px 0;
+  text-align: center;
+}
+
+.habits input {
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: 0 auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  appearance: none;
+  background: var(--surface-raised);
+  cursor: pointer;
+}
+
+.habits input:checked {
+  border-color: transparent;
+  background: var(--accent-solid) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+
+/* ---------- Clock and countdown ---------- */
+.clock {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.clock__face {
+  width: 112px;
+  flex: none;
+  stroke: var(--text);
+  stroke-linecap: round;
+}
+
+.clock__face circle {
+  fill: var(--surface-raised);
+  stroke: var(--border-strong);
+}
+
+.clock__face .second {
+  stroke: var(--accent);
+}
+
+.clock__time {
+  font-size: 32px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.countdown {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(4, 1fr);
+  align-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.countdown li {
+  padding: 14px 4px 10px;
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+}
+
+.countdown strong {
+  display: block;
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.countdown span {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* ---------- Image ---------- */
+.image-widget {
+  padding: 0;
+}
+
+.image-widget svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  border-radius: 15px;
+}
+
+.image-widget figcaption {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: rgb(12 14 24 / 0.72);
+  color: #fff;
+  font-size: 13px;
+}
+
+/* ---------- Table ---------- */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.data-table th {
+  padding: 0 8px 8px 0;
+  color: var(--text-faint);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.data-table td {
+  padding: 9px 8px 9px 0;
+  border-top: 1px solid var(--border);
+}
+
+.data-table :is(th, td):last-child {
+  padding-right: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* ---------- Weather ---------- */
+.weather__now {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.weather__now .icon {
+  width: 48px;
+  height: 48px;
+  color: var(--orange);
+  stroke-width: 1.5;
+}
+
+.weather__now strong {
+  display: block;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.weather__forecast {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.weather__forecast li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.weather__forecast strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ---------- Quick actions ---------- */
+.actions {
+  display: grid;
+  flex: 1;
+  gap: 8px;
+}
+
+.actions .button {
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
+  min-height: 42px;
+  background: var(--surface-raised);
+  font-weight: 500;
+}
+
+.actions .icon {
+  color: var(--accent);
+}

@@ -1,0 +1,354 @@
+/* Design tokens, base elements, and the app shell. Loaded by every page. */
+
+/* ---------- Tokens ----------
+   light-dark(a, b) picks a or b from the current color-scheme, so switching
+   theme only means changing color-scheme. */
+:root {
+  color-scheme: dark;
+
+  --bg: light-dark(#eef0f6, #0c0e18);
+  --panel: light-dark(#ffffff, #11131f);
+  --canvas: light-dark(#f7f8fc, #0f111c);
+  --surface: light-dark(#ffffff, #171a29);
+  --surface-raised: light-dark(#f0f2f8, #1f2336);
+  --surface-hover: light-dark(#e6e9f3, #272c43);
+  --track: light-dark(#d9ddea, #343a55);
+
+  --border: light-dark(rgb(20 24 50 / 0.1), rgb(255 255 255 / 0.07));
+  --border-strong: light-dark(rgb(20 24 50 / 0.22), rgb(255 255 255 / 0.16));
+
+  --text: light-dark(#171a2b, #eef0f8);
+  --text-muted: light-dark(#545a74, #a0a5bd);
+  --text-faint: light-dark(#6b718b, #858ba5);
+
+  /* Accent: the choices below only replace these two values. */
+  --accent-bright: #9b83fa;
+  --accent-solid: #7857ee;
+  --accent: light-dark(var(--accent-solid), var(--accent-bright));
+  --accent-hover: color-mix(in srgb, var(--accent-solid) 88%, black);
+  --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+  --accent-dim: color-mix(in srgb, var(--accent) 65%, var(--surface));
+
+  --purple: light-dark(#7857ee, #9b83fa);
+  --blue: light-dark(#2f7fe0, #63a5f5);
+  --green: light-dark(#1b8457, #4fce97);
+  --orange: light-dark(#c4611a, #f3954c);
+  --pink: light-dark(#c2417a, #ec86ae);
+  --danger: light-dark(#c62f3f, #f5808a);
+  --danger-solid: #c93545;
+  --warning: light-dark(#94640a, #eebf5c);
+
+  /* Chart categories, in fixed order. Checked for color-blind separation. */
+  --series-1: light-dark(#7857ee, #8b6cf6);
+  --series-2: #1f9d68;
+  --series-3: #d9701f;
+  --series-4: light-dark(#2f7fe0, #3b82d6);
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --shadow: 0 16px 40px light-dark(rgb(20 24 50 / 0.18), rgb(0 0 0 / 0.5));
+
+  --sidebar-width: 236px;
+  --properties-width: 296px;
+  --topbar-height: 68px;
+
+  --font: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Theme. The radios work within one page; to persist a choice, set
+   data-theme / data-accent on <html> instead. */
+:root[data-theme="light"],
+:root:has(#theme-light:checked) {
+  color-scheme: light;
+}
+
+:root[data-theme="system"],
+:root:has(#theme-system:checked) {
+  color-scheme: light dark;
+}
+
+:root[data-accent="blue"],
+:root:has(#accent-blue:checked) {
+  --accent-bright: #6fabf7;
+  --accent-solid: #2f6fdb;
+}
+
+:root[data-accent="green"],
+:root:has(#accent-green:checked) {
+  --accent-bright: #4fce97;
+  --accent-solid: #1b7a50;
+}
+
+:root[data-accent="orange"],
+:root:has(#accent-orange:checked) {
+  --accent-bright: #f3954c;
+  --accent-solid: #b3560f;
+}
+
+:root[data-accent="pink"],
+:root:has(#accent-pink:checked) {
+  --accent-bright: #ec86ae;
+  --accent-solid: #c2417a;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  scrollbar-color: var(--track) transparent;
+  scrollbar-width: thin;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+pre,
+figure,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 400 14px/1.45 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+fieldset {
+  min-width: 0;
+  border: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-sprite {
+  display: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- App shell ---------- */
+.app {
+  display: grid;
+  grid-template: var(--topbar-height) minmax(0, 1fr) / var(--sidebar-width) minmax(0, 1fr);
+  grid-template-areas:
+    "sidebar topbar"
+    "sidebar main";
+  height: 100dvh;
+}
+
+/* Pages with a settings panel on the right. */
+.app--panel {
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--properties-width);
+  grid-template-areas:
+    "sidebar topbar topbar"
+    "sidebar main properties";
+}
+
+.topbar {
+  display: flex;
+  grid-area: topbar;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.topbar__title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.topbar__actions {
+  display: flex;
+  gap: 10px;
+}
+
+.main {
+  position: relative; /* contains visually hidden inputs while scrolling */
+  grid-area: main;
+  min-width: 0;
+  overflow-y: auto;
+}
+
+.sidebar {
+  position: relative;
+  display: flex;
+  grid-area: sidebar;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0 16px 16px;
+  border-right: 1px solid var(--border);
+  background: var(--panel);
+  overflow-y: auto;
+}
+
+.brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  height: var(--topbar-height);
+  padding-left: 6px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.brand__mark {
+  width: 28px;
+  height: 28px;
+  color: var(--accent);
+}
+
+.nav {
+  display: grid;
+  gap: 4px;
+}
+
+.nav__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-weight: 500;
+  transition: background-color 150ms, color 150ms;
+}
+
+.nav__link:hover {
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+.nav__link[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.nav__link[aria-current="page"] .icon {
+  color: var(--accent);
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1120px) {
+  .app--panel {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    grid-template-rows: var(--topbar-height) minmax(0, 1fr) minmax(0, 40dvh);
+    grid-template-areas:
+      "sidebar topbar"
+      "sidebar main"
+      "sidebar properties";
+  }
+}
+
+@media (max-width: 800px) {
+  .app {
+    display: block;
+    height: auto;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    min-height: 60px;
+    padding: 10px 16px;
+  }
+
+  .sidebar {
+    gap: 12px;
+    padding-bottom: 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    overflow: visible;
+  }
+
+  .brand {
+    height: 56px;
+  }
+
+  .nav {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .nav__link {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-height: 54px;
+    padding: 0 2px;
+    font-size: 12px;
+  }
+
+  .main {
+    overflow: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

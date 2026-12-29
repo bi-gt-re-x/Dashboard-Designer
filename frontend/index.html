@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="./src/styles/globals.css">
+    <link rel="stylesheet" href="./src/styles/editor.css">
+  </head>
+  <body>
+    <div class="app app--editor">
+      <aside class="sidebar">
+        <div class="brand">
+          <svg class="brand__mark" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+            <path d="M9 2h9a8 8 0 0 1 0 16h-5v-5h5a3 3 0 0 0 0-6H9a2 2 0 0 0-2 2v13a4 4 0 0 1-4 4V8a6 6 0 0 1 6-6z"/>
+          </svg>
+          Dashboard Studio
+        </div>
+
+        <nav class="nav" aria-label="Main">
+          <a class="nav__link" href="index.html" aria-current="page">
+            <svg class="icon" aria-hidden="true"><use href="#icon-dashboard"></use></svg>
+            Dashboard
+          </a>
+          <a class="nav__link" href="templates.html">
+            <svg class="icon" aria-hidden="true"><use href="#icon-template"></use></svg>
+            Templates
+          </a>
+          <a class="nav__link" href="settings.html">
+            <svg class="icon" aria-hidden="true"><use href="#icon-settings"></use></svg>
+            Settings
+          </a>
+        </nav>
+
+        <section class="library" aria-labelledby="library-title">
+          <h2 class="section-title" id="library-title">Widgets</h2>
+          <ul class="library__list">
+            <li><button class="library__item" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-stats"></use></svg> Stats Card</button></li>
+            <li><button class="library__item" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-chart"></use></svg> Chart</button></li>
+            <li><button class="library__item" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-table"></use></svg> Data Table</button></li>
+            <li><button class="library__item" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg> Calendar</button></li>
+            <li><button class="library__item" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-list"></use></svg> Todo List</button></li>
+            <li><button class="library__item" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-text"></use></svg> Text Block</button></li>
+            <li><button class="library__item" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-image"></use></svg> Image</button></li>
+            <li><button class="library__item" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-progress"></use></svg> Progress</button></li>
+            <li><button class="library__item" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-weather"></use></svg> Weather</button></li>
+            <li><button class="library__item" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg> Clock</button></li>
+          </ul>
+        </section>
+
+        <section class="saved-layouts" aria-labelledby="layouts-title">
+          <h2 class="section-title" id="layouts-title">Your Layouts</h2>
+          <p>Save your current layout to access it later.</p>
+          <button class="button button--small button--block" type="button">Save Layout</button>
+        </section>
+      </aside>
+
+      <header class="topbar">
+        <div class="topbar__side">
+          <div class="dashboard-name">
+            <h1>My Dashboard</h1>
+            <button class="icon-button" type="button" aria-label="Rename dashboard"><svg class="icon" aria-hidden="true"><use href="#icon-pencil"></use></svg></button>
+          </div>
+        </div>
+
+        <fieldset class="segmented device-switch">
+          <legend class="visually-hidden">Preview size</legend>
+          <label class="segmented__option" title="Desktop">
+            <input class="visually-hidden" type="radio" name="device" id="device-desktop" checked>
+            <svg class="icon" aria-hidden="true"><use href="#icon-desktop"></use></svg><span class="visually-hidden">Desktop</span>
+          </label>
+          <label class="segmented__option" title="Tablet">
+            <input class="visually-hidden" type="radio" name="device" id="device-tablet">
+            <svg class="icon" aria-hidden="true"><use href="#icon-tablet"></use></svg><span class="visually-hidden">Tablet</span>
+          </label>
+          <label class="segmented__option" title="Mobile">
+            <input class="visually-hidden" type="radio" name="device" id="device-mobile">
+            <svg class="icon" aria-hidden="true"><use href="#icon-mobile"></use></svg><span class="visually-hidden">Mobile</span>
+          </label>
+        </fieldset>
+
+        <div class="topbar__side topbar__side--end">
+          <button class="button" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-eye"></use></svg> <span>Preview</span></button>
+          <button class="button" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-reset"></use></svg> <span>Reset</span></button>
+          <button class="button button--primary" type="button">Save Changes</button>
+        </div>
+      </header>
+
+      <main class="main main--editor">
+        <div class="canvas">
+          <div class="canvas__grid">
+            <!-- Greeting (shown selected) -->
+            <header class="widget widget--selected greeting">
+              <div>
+                <h2 class="greeting__title">👋 Good morning!</h2>
+                <p class="greeting__subtitle">Here's your productivity overview for today.</p>
+              </div>
+              <p class="greeting__date"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg> <time datetime="2025-04-29">Tue, Apr 29, 2025</time></p>
+              <span class="widget__handle widget__handle--nw"></span>
+              <span class="widget__handle widget__handle--n"></span>
+              <span class="widget__handle widget__handle--ne"></span>
+              <span class="widget__handle widget__handle--e"></span>
+              <span class="widget__handle widget__handle--se"></span>
+              <span class="widget__handle widget__handle--s"></span>
+              <span class="widget__handle widget__handle--sw"></span>
+              <span class="widget__handle widget__handle--w"></span>
+            </header>
+
+            <!-- Stats cards -->
+            <article class="widget stat" style="--span: 4">
+              <header class="stat__header">
+                <span class="stat__icon"><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg></span>
+                <h3>Focus Time</h3>
+                <button class="icon-button" type="button" aria-label="Focus Time options"><svg class="icon" aria-hidden="true"><use href="#icon-more"></use></svg></button>
+              </header>
+              <p class="stat__value">3h 24m</p>
+              <p class="stat__change"><strong><svg class="icon" aria-hidden="true"><use href="#icon-up"></use></svg>12%</strong> vs. yesterday</p>
+              <svg class="stat__sparkline" viewBox="0 0 300 52" preserveAspectRatio="none" aria-hidden="true">
+                <path class="area" d="M0 40 C25 40 30 30 55 32 S95 44 120 36 S160 22 185 28 S225 34 245 22 S280 10 300 8 V52 H0 Z"/>
+                <path class="line" d="M0 40 C25 40 30 30 55 32 S95 44 120 36 S160 22 185 28 S225 34 245 22 S280 10 300 8"/>
+              </svg>
+            </article>
+
+            <article class="widget stat stat--green" style="--span: 4">
+              <header class="stat__header">
+                <span class="stat__icon"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span>
+                <h3>Tasks Completed</h3>
+                <button class="icon-button" type="button" aria-label="Tasks Completed options"><svg class="icon" aria-hidden="true"><use href="#icon-more"></use></svg></button>
+              </header>
+              <p class="stat__value">8</p>
+              <p class="stat__change"><strong><svg class="icon" aria-hidden="true"><use href="#icon-up"></use></svg>2</strong> vs. yesterday</p>
+              <svg class="stat__sparkline" viewBox="0 0 300 52" preserveAspectRatio="none" aria-hidden="true">
+                <path class="area" d="M0 44 C25 40 35 34 60 35 S95 42 120 37 S155 34 180 26 S215 30 240 20 S275 12 300 6 V52 H0 Z"/>
+                <path class="line" d="M0 44 C25 40 35 34 60 35 S95 42 120 37 S155 34 180 26 S215 30 240 20 S275 12 300 6"/>
+              </svg>
+            </article>
+
+            <article class="widget stat stat--orange" style="--span: 4">
+              <header class="stat__header">
+                <span class="stat__icon"><svg class="icon" aria-hidden="true"><use href="#icon-trend"></use></svg></span>
+                <h3>Productivity</h3>
+                <button class="icon-button" type="button" aria-label="Productivity options"><svg class="icon" aria-hidden="true"><use href="#icon-more"></use></svg></button>
+              </header>
+              <p class="stat__value">86%</p>
+              <p class="stat__change"><strong><svg class="icon" aria-hidden="true"><use href="#icon-up"></use></svg>4%</strong> vs. yesterday</p>
+              <svg class="stat__sparkline" viewBox="0 0 300 52" preserveAspectRatio="none" aria-hidden="true">
+                <path class="area" d="M0 42 C25 36 40 26 65 29 S100 40 125 32 S155 14 180 19 S215 32 240 22 S275 6 300 12 V52 H0 Z"/>
+                <path class="line" d="M0 42 C25 36 40 26 65 29 S100 40 125 32 S155 14 180 19 S215 32 240 22 S275 6 300 12"/>
+              </svg>
+            </article>
+
+            <!-- Weekly activity -->
+            <section class="widget widget--chart" style="--span: 7">
+              <header class="widget__header">
+                <h3 class="widget__title">Weekly Activity</h3>
+                <select class="select select--compact" aria-label="Activity period">
+                  <option>Last 7 days</option>
+                  <option>Last 30 days</option>
+                </select>
+              </header>
+              <div class="chart">
+                <ul class="chart__scale" aria-hidden="true">
+                  <li><span>4h</span></li>
+                  <li><span>3h</span></li>
+                  <li><span>2h</span></li>
+                  <li><span>1h</span></li>
+                  <li><span>0h</span></li>
+                </ul>
+                <ol class="chart__bars" aria-label="Focus time per day">
+                  <li class="chart__day" style="--value: 56.2%">
+                    <span class="chart__label">Wed</span>
+                    <span class="chart__bar"></span>
+                    <span class="chart__tooltip">2h 15m</span>
+                  </li>
+                  <li class="chart__day" style="--value: 70.8%">
+                    <span class="chart__label">Thu</span>
+                    <span class="chart__bar"></span>
+                    <span class="chart__tooltip">2h 50m</span>
+                  </li>
+                  <li class="chart__day" style="--value: 47.9%">
+                    <span class="chart__label">Fri</span>
+                    <span class="chart__bar"></span>
+                    <span class="chart__tooltip">1h 55m</span>
+                  </li>
+                  <li class="chart__day" style="--value: 29.2%">
+                    <span class="chart__label">Sat</span>
+                    <span class="chart__bar"></span>
+                    <span class="chart__tooltip">1h 10m</span>
+                  </li>
+                  <li class="chart__day" style="--value: 39.6%">
+                    <span class="chart__label">Sun</span>
+                    <span class="chart__bar"></span>
+                    <span class="chart__tooltip">1h 35m</span>
+                  </li>
+                  <li class="chart__day" style="--value: 75.8%">
+                    <span class="chart__label">Mon</span>
+                    <span class="chart__bar"></span>
+                    <span class="chart__tooltip">3h 2m</span>
+                  </li>
+                  <li class="chart__day chart__day--today" style="--value: 85.0%">
+                    <span class="chart__label">Tue</span>
+                    <span class="chart__bar"></span>
+                    <span class="chart__tooltip">3h 24m</span>
+                  </li>
+                </ol>
+              </div>
+            </section>
+
+            <!-- Upcoming tasks -->
+            <section class="widget widget--tasks" style="--span: 5">
+              <header class="widget__header">
+                <h3 class="widget__title">Upcoming Tasks</h3>
+                <button class="text-link" type="button">View all <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></button>
+              </header>
+              <ul>
+                <li class="tasks__item">
+                  <label class="checkbox"><input type="checkbox"><span>Review JavaScript basics</span></label>
+                  <span class="badge badge--due">Today</span>
+                </li>
+                <li class="tasks__item">
+                  <label class="checkbox"><input type="checkbox"><span>Finish project proposal</span></label>
+                  <span class="badge badge--due">Today</span>
+                </li>
+                <li class="tasks__item">
+                  <label class="checkbox"><input type="checkbox"><span>Read chapter 4</span></label>
+                  <span class="badge">Tomorrow</span>
+                </li>
+                <li class="tasks__item">
+                  <label class="checkbox"><input type="checkbox"><span>Plan next sprint</span></label>
+                  <span class="badge">Thu, May 1</span>
+                </li>
+              </ul>
+            </section>
+
+            <!-- Calendar -->
+            <section class="widget widget--calendar" style="--span: 4">
+              <header class="widget__header">
+                <h3 class="widget__title">April 2025</h3>
+                <div class="calendar-nav">
+                  <button class="icon-button" type="button" aria-label="Previous month"><svg class="icon" aria-hidden="true"><use href="#icon-left"></use></svg></button>
+                  <button class="icon-button" type="button" aria-label="Next month"><svg class="icon" aria-hidden="true"><use href="#icon-right"></use></svg></button>
+                </div>
+              </header>
+              <table class="calendar">
+                <thead>
+                  <tr><th scope="col">Sun</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="is-outside">30</td><td class="is-outside">31</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+                  <tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+                  <tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td></tr>
+                  <tr><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td></tr>
+                  <tr><td>27</td><td>28</td><td><span aria-current="date">29</span></td><td>30</td><td class="is-outside">1</td><td class="is-outside">2</td><td class="is-outside">3</td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <!-- Progress -->
+            <section class="widget widget--progress" style="--span: 4">
+              <svg class="progress__art" viewBox="0 0 320 110" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+                <path fill="#2e2a55" d="M20 110 92 42l72 68z"/>
+                <path fill="#3a3370" d="m172 110 66-58 62 58z"/>
+                <path fill="#5a49b0" d="m70 110 92-88 92 88z"/>
+                <path fill="#d9d2ff" d="m162 22 30 29-13 9-10-8-10 11-11-10-15 4z"/>
+                <path fill="none" stroke="#d9d2ff" stroke-width="2" d="M162 24V3"/>
+                <path fill="#9b83fa" d="M163 3h20l-6 6 6 6h-20z"/>
+              </svg>
+              <p class="progress__text"><strong>Keep going!</strong> 3h 49m left to reach your weekly focus goal.</p>
+              <div class="progress__footer">
+                <p class="field__row"><span>16h 11m of 20h</span> <span>81%</span></p>
+                <div class="progress__bar" role="progressbar" aria-label="Weekly focus goal" aria-valuenow="81" aria-valuemin="0" aria-valuemax="100" style="--value: 81%"><span></span></div>
+              </div>
+            </section>
+
+            <!-- Quick actions -->
+            <section class="widget widget--actions" style="--span: 4">
+              <header class="widget__header">
+                <h3 class="widget__title">Quick Actions</h3>
+                <button class="icon-button" type="button" aria-label="Quick Actions options"><svg class="icon" aria-hidden="true"><use href="#icon-more"></use></svg></button>
+              </header>
+              <div class="actions">
+                <button class="button" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg> Start Timer</button>
+                <button class="button" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add Task</button>
+                <button class="button" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-stats"></use></svg> View Stats</button>
+                <a class="button" href="settings.html"><svg class="icon" aria-hidden="true"><use href="#icon-settings"></use></svg> Open Settings</a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <aside class="properties" aria-label="Selected widget">
+        <fieldset class="tabs">
+          <legend class="visually-hidden">Panel view</legend>
+          <label class="tabs__tab"><input class="visually-hidden" type="radio" name="panel" id="tab-properties" checked>Properties</label>
+          <label class="tabs__tab"><input class="visually-hidden" type="radio" name="panel" id="tab-layout">Layout</label>
+        </fieldset>
+
+        <p class="properties__selected"><svg class="icon" aria-hidden="true"><use href="#icon-text"></use></svg> Greeting widget</p>
+
+        <div id="panel-properties">
+          <section class="properties__group">
+            <h3 class="section-title">General</h3>
+            <div class="field">
+              <label class="field__label" for="widget-title">Title</label>
+              <input class="input" id="widget-title" type="text" value="Good morning!">
+            </div>
+            <div class="field">
+              <label class="field__label" for="widget-subtitle">Subtitle</label>
+              <textarea class="input" id="widget-subtitle" rows="2">Here's your productivity overview for today.</textarea>
+            </div>
+            <div class="field">
+              <span class="field__label">Icon</span>
+              <div class="field__row">
+                <span class="icon-preview">👋</span>
+                <button class="button button--small" type="button">Change</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="properties__group">
+            <h3 class="section-title">Style</h3>
+            <div class="field">
+              <label class="field__label" for="widget-background">Background</label>
+              <select class="select" id="widget-background">
+                <option>Transparent</option>
+                <option>Solid</option>
+                <option>Gradient</option>
+              </select>
+            </div>
+            <fieldset class="field">
+              <legend class="field__label">Accent color</legend>
+              <div class="swatches">
+                <label class="swatch" style="--swatch: var(--accent)" title="Purple"><input class="visually-hidden" type="radio" name="widget-accent" checked><span class="visually-hidden">Purple</span></label>
+                <label class="swatch" style="--swatch: var(--blue)" title="Blue"><input class="visually-hidden" type="radio" name="widget-accent"><span class="visually-hidden">Blue</span></label>
+                <label class="swatch" style="--swatch: var(--green)" title="Green"><input class="visually-hidden" type="radio" name="widget-accent"><span class="visually-hidden">Green</span></label>
+                <label class="swatch" style="--swatch: var(--orange)" title="Orange"><input class="visually-hidden" type="radio" name="widget-accent"><span class="visually-hidden">Orange</span></label>
+                <label class="swatch" style="--swatch: var(--pink)" title="Pink"><input class="visually-hidden" type="radio" name="widget-accent"><span class="visually-hidden">Pink</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <span class="field__label" aria-hidden="true">Text alignment</span>
+              <fieldset class="segmented">
+                <legend class="visually-hidden">Text alignment</legend>
+                <label class="segmented__option" title="Left">
+                  <input class="visually-hidden" type="radio" name="align" id="align-left" checked>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-align-left"></use></svg><span class="visually-hidden">Left</span>
+                </label>
+                <label class="segmented__option" title="Center">
+                  <input class="visually-hidden" type="radio" name="align" id="align-center">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-align-center"></use></svg><span class="visually-hidden">Center</span>
+                </label>
+                <label class="segmented__option" title="Right">
+                  <input class="visually-hidden" type="radio" name="align" id="align-right">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-align-right"></use></svg><span class="visually-hidden">Right</span>
+                </label>
+              </fieldset>
+            </div>
+            <div class="field">
+              <div class="field__row"><label class="field__label" for="widget-padding">Padding</label> <output class="field__value" for="widget-padding">18 px</output></div>
+              <input class="range" id="widget-padding" type="range" min="0" max="48" value="18">
+            </div>
+            <div class="field">
+              <div class="field__row"><label class="field__label" for="widget-radius">Border radius</label> <output class="field__value" for="widget-radius">4 px</output></div>
+              <input class="range" id="widget-radius" type="range" min="0" max="32" value="4">
+            </div>
+          </section>
+
+          <section class="properties__group">
+            <h3 class="section-title">Visibility</h3>
+            <div class="properties__pair">
+              <label class="checkbox"><input type="checkbox" checked> Desktop</label>
+              <label class="checkbox"><input type="checkbox" checked> Tablet</label>
+              <label class="checkbox"><input type="checkbox" checked> Mobile</label>
+            </div>
+          </section>
+        </div>
+
+        <div id="panel-layout">
+          <section class="properties__group">
+            <h3 class="section-title">Size</h3>
+            <div class="properties__pair">
+              <div class="field">
+                <label class="field__label" for="widget-width">Width (columns)</label>
+                <input class="input" id="widget-width" type="number" min="1" max="12" value="12">
+              </div>
+              <div class="field">
+                <label class="field__label" for="widget-height">Height (rows)</label>
+                <input class="input" id="widget-height" type="number" min="1" max="12" value="2">
+              </div>
+            </div>
+          </section>
+
+          <section class="properties__group">
+            <h3 class="section-title">Position</h3>
+            <div class="properties__pair">
+              <div class="field">
+                <label class="field__label" for="widget-x">Column (x)</label>
+                <input class="input" id="widget-x" type="number" min="0" max="11" value="0">
+              </div>
+              <div class="field">
+                <label class="field__label" for="widget-y">Row (y)</label>
+                <input class="input" id="widget-y" type="number" min="0" max="99" value="0">
+              </div>
+            </div>
+          </section>
+
+          <section class="properties__group">
+            <h3 class="section-title">Grid placement</h3>
+            <div class="grid-map" role="img" aria-label="Occupies all 12 columns of rows 1 and 2">
+              <span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span>
+              <span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </section>
+
+          <section class="properties__group">
+            <h3 class="section-title">Spacing</h3>
+            <div class="field">
+              <div class="field__row"><label class="field__label" for="widget-gap">Gap between widgets</label> <output class="field__value" for="widget-gap">18 px</output></div>
+              <input class="range" id="widget-gap" type="range" min="0" max="40" value="18">
+            </div>
+          </section>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Icon definitions, referenced above with <use href="#icon-name"> -->
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="icon-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+      <symbol id="icon-template" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="1"/><rect x="3" y="14" width="9" height="7" rx="1"/><rect x="16" y="14" width="5" height="7" rx="1"/></symbol>
+      <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="icon-stats" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 17v-3"/><path d="M12 17V9"/><path d="M16 17v-6"/></symbol>
+      <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></symbol>
+      <symbol id="icon-table" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M3 10h18"/></symbol>
+      <symbol id="icon-list" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></symbol>
+      <symbol id="icon-text" viewBox="0 0 24 24"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></symbol>
+      <symbol id="icon-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+      <symbol id="icon-progress" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+      <symbol id="icon-weather" viewBox="0 0 24 24"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="icon-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+      <symbol id="icon-desktop" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
+      <symbol id="icon-tablet" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+      <symbol id="icon-mobile" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+      <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+      <symbol id="icon-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+      <symbol id="icon-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="icon-trend" viewBox="0 0 24 24"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+      <symbol id="icon-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="icon-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24"><path d="M6 3l14 9-14 9V3z"/></symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+      <symbol id="icon-align-left" viewBox="0 0 24 24"><path d="M15 12H3"/><path d="M17 18H3"/><path d="M21 6H3"/></symbol>
+      <symbol id="icon-align-center" viewBox="0 0 24 24"><path d="M17 12H7"/><path d="M19 18H5"/><path d="M21 6H3"/></symbol>
+      <symbol id="icon-align-right" viewBox="0 0 24 24"><path d="M21 12H9"/><path d="M21 18H7"/><path d="M21 6H3"/></symbol>
+    </svg>
+  </body>
+</html>

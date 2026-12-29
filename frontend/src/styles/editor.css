@@ -1,0 +1,721 @@
+/* The editor: sidebar library, canvas, selection, properties panel. */
+
+/* ---------- Top bar ---------- */
+.dashboard-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dashboard-name h1 {
+  min-width: 0;
+  font-size: 17px;
+}
+
+.dashboard-switcher {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 38px;
+  margin-left: -10px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-weight: 600;
+}
+
+.dashboard-switcher:hover {
+  background: var(--surface-hover);
+}
+
+.dashboard-switcher span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar__side {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.topbar__side--end {
+  justify-content: flex-end;
+}
+
+/* ---------- Sidebar: widget library ---------- */
+.library {
+  display: grid;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.library__group summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 4px;
+  border-radius: 6px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  list-style: none;
+}
+
+.library__group summary::-webkit-details-marker {
+  display: none;
+}
+
+.library__group summary .icon {
+  width: 16px;
+  height: 16px;
+  transition: rotate 150ms;
+}
+
+.library__group[open] summary .icon {
+  rotate: 180deg;
+}
+
+.library__list {
+  display: grid;
+  gap: 4px;
+}
+
+.library__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  cursor: grab;
+  text-align: left;
+  white-space: nowrap;
+  transition: background-color 150ms, border-color 150ms;
+}
+
+.library__item .icon {
+  color: var(--accent);
+}
+
+.library__item .icon:last-child {
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  color: var(--text-muted);
+  opacity: 0;
+}
+
+.library__item:is(:hover, :focus-visible) {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+
+.library__item:is(:hover, :focus-visible) .icon:last-child {
+  opacity: 1;
+}
+
+.saved-layouts {
+  margin-top: auto;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.saved-layouts p {
+  margin: 4px 0 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* ---------- Canvas toolbar ---------- */
+.main--editor {
+  padding: 0 18px 18px;
+}
+
+.canvas-toolbar {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin: 0 -18px;
+  padding: 9px 18px;
+  background: var(--bg);
+}
+
+.canvas-toolbar__divider {
+  width: 1px;
+  height: 20px;
+  margin: 0 8px;
+  background: var(--border-strong);
+}
+
+.canvas-toolbar .save-status {
+  margin: 0 10px 0 auto;
+}
+
+/* ---------- Canvas ---------- */
+
+/* The grid reacts to the canvas width, not the window, so the device
+   preview shows the real tablet and mobile layouts. */
+.canvas {
+  --dots: 20px;
+
+  container: canvas / inline-size;
+  max-width: 1400px;
+  margin-inline: auto;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--canvas);
+  background-size: var(--dots) var(--dots);
+  transition: max-width 250ms ease;
+}
+
+.app:has(#device-tablet:checked) .canvas {
+  max-width: 768px;
+}
+
+.app:has(#device-mobile:checked) .canvas {
+  max-width: 390px;
+  padding: 16px;
+}
+
+/* Dashboard appearance choices */
+.app:has(#background-dots:checked) .canvas {
+  background-image: radial-gradient(var(--border-strong) 0.8px, transparent 1px);
+}
+
+.app:has(#background-lines:checked) .canvas {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+}
+
+.app:has(#background-tint:checked) .canvas {
+  background-color: color-mix(in srgb, var(--accent) 9%, var(--canvas));
+}
+
+.app:has(#grid-small:checked) .canvas { --dots: 12px; }
+.app:has(#grid-large:checked) .canvas { --dots: 32px; }
+.app:has(#gap-small:checked) .canvas { --gap: 10px; }
+.app:has(#gap-large:checked) .canvas { --gap: 28px; }
+.app:has(#density-compact:checked) .canvas { --widget-padding: 12px; }
+
+/* ---------- Sections ---------- */
+.section + .section {
+  margin-top: 22px;
+}
+
+.section__header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  margin-bottom: 10px;
+}
+
+.section__header h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.section__header .icon-button {
+  width: 28px;
+  height: 28px;
+}
+
+.section__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap, 18px);
+}
+
+/* Column guides, shown by the toolbar toggle. */
+.app:has(#show-guides:checked) .section__grid::before {
+  --column: calc((100% - 11 * var(--gap, 18px)) / 12);
+
+  position: absolute;
+  inset: -6px 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent-soft) 0 var(--column),
+    transparent var(--column) calc(var(--column) + var(--gap, 18px))
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.add-section {
+  width: 100%;
+  margin-top: 22px;
+  border-style: dashed;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+/* ---------- Selection ----------
+   A widget is selected when its radio is checked, or when it has the
+   widget--selected class (use the class for multi-select). */
+.widget__selection {
+  position: absolute;
+  z-index: 2;
+  inset: -7px;
+  display: none;
+  border: 1px dashed var(--accent);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.widget:has(> .widget__select:checked),
+.widget--selected {
+  z-index: 3;
+}
+
+.widget:has(> .widget__select:checked) > .widget__selection,
+.widget--selected > .widget__selection {
+  display: block;
+}
+
+.handle {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--canvas);
+  pointer-events: auto;
+  translate: -50% -50%;
+}
+
+.handle--nw { top: 0; left: 0; cursor: nwse-resize; }
+.handle--n { top: 0; left: 50%; cursor: ns-resize; }
+.handle--ne { top: 0; left: 100%; cursor: nesw-resize; }
+.handle--e { top: 50%; left: 100%; cursor: ew-resize; }
+.handle--se { top: 100%; left: 100%; cursor: nwse-resize; }
+.handle--s { top: 100%; left: 50%; cursor: ns-resize; }
+.handle--sw { top: 100%; left: 0; cursor: nesw-resize; }
+.handle--w { top: 50%; left: 0; cursor: ew-resize; }
+
+.widget__toolbar {
+  position: absolute;
+  right: 14px;
+  bottom: calc(100% - 13px);
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--panel);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.25);
+  pointer-events: auto;
+}
+
+.widget__toolbar .icon-button {
+  width: 28px;
+  height: 28px;
+}
+
+.widget__toolbar .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.widget__toolbar .drag-handle {
+  cursor: grab;
+}
+
+/* ---------- Editing states (examples in states.html) ---------- */
+.widget--dragging {
+  z-index: 4;
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+  cursor: grabbing;
+  opacity: 0.92;
+  rotate: 1.2deg;
+}
+
+.drop-placeholder {
+  display: grid;
+  grid-column: span var(--span, 12);
+  place-items: center;
+  min-height: 90px;
+  border: 2px dashed var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.guide {
+  position: absolute;
+  z-index: 5;
+  background: var(--pink);
+  pointer-events: none;
+}
+
+.guide--vertical { inset-block: -14px; left: var(--at); width: 1px; }
+.guide--horizontal { inset-inline: -14px; top: var(--at); height: 1px; }
+
+.size-label {
+  position: absolute;
+  z-index: 3;
+  right: -7px;
+  bottom: -36px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--accent-solid);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.widget__state {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: var(--surface-raised);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.widget__state .icon {
+  width: 13px;
+  height: 13px;
+}
+
+/* A locked widget can be selected but not moved or resized. */
+.widget--locked .handle,
+.widget--locked .drag-handle {
+  display: none;
+}
+
+.widget--locked .widget__selection {
+  border-style: solid;
+  border-color: var(--text-faint);
+}
+
+.widget--hidden {
+  border-style: dashed;
+  background: transparent;
+}
+
+.widget--hidden > :not(.widget__state, .widget__select, .widget__selection) {
+  opacity: 0.35;
+}
+
+.widget-group {
+  position: relative;
+  display: grid;
+  grid-column: span var(--span, 12);
+  grid-template-columns: subgrid;
+  gap: var(--gap, 18px);
+  padding: 30px 12px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+
+.widget-group__label {
+  position: absolute;
+  top: 6px;
+  left: 14px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Shown instead of a widget's toolbar while several are selected. */
+.selection-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: fit-content;
+  padding: 5px 6px 5px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.selection-bar strong {
+  margin-right: 10px;
+  font-weight: 600;
+}
+
+/* ---------- Preview: hides all editing controls ---------- */
+.app:has(#preview-mode:checked) {
+  display: block;
+  height: 100dvh;
+  overflow-y: auto;
+}
+
+.app:has(#preview-mode:checked) :is(.topbar, .sidebar, .properties, .canvas-toolbar, .add-section, .widget__selection, .widget__select, .section__header .icon-button) {
+  display: none;
+}
+
+.app:has(#preview-mode:checked) .main {
+  padding: 18px;
+  overflow: visible;
+}
+
+.exit-preview {
+  position: fixed;
+  z-index: 10;
+  bottom: 20px;
+  left: 50%;
+  display: none;
+  box-shadow: var(--shadow);
+  translate: -50% 0;
+}
+
+.app:has(#preview-mode:checked) .exit-preview {
+  display: inline-flex;
+}
+
+/* ---------- Properties panel ---------- */
+.properties {
+  position: relative;
+  grid-area: properties;
+  padding: 0 18px 24px;
+  border-left: 1px solid var(--border);
+  background: var(--panel);
+  overflow-y: auto;
+}
+
+.properties__widget {
+  display: none;
+}
+
+.properties:has(#tab-properties:checked) :is(.properties__style, .properties__layout),
+.properties:has(#tab-style:checked) :is(.properties__content, .properties__layout),
+.properties:has(#tab-layout:checked) :is(.properties__content, .properties__style) {
+  display: none;
+}
+
+.properties__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 16px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.properties__name .icon {
+  color: var(--accent);
+}
+
+.properties__group {
+  display: grid;
+  gap: 14px;
+  padding: 18px 0;
+}
+
+.properties__group + .properties__group {
+  border-top: 1px solid var(--border);
+}
+
+.icon-preview {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: 24px;
+}
+
+/* Show the settings that belong to the selected widget. In React this
+   whole list goes away: render only the selected widget's settings. */
+.app:has(#select-greeting:checked) #settings-greeting,
+.app:has(#select-focus:checked) #settings-focus,
+.app:has(#select-completed:checked) #settings-completed,
+.app:has(#select-productivity:checked) #settings-productivity,
+.app:has(#select-activity:checked) #settings-activity,
+.app:has(#select-quick:checked) #settings-quick,
+.app:has(#select-stats:checked) #settings-stats,
+.app:has(#select-line:checked) #settings-line,
+.app:has(#select-bar:checked) #settings-bar,
+.app:has(#select-pie:checked) #settings-pie,
+.app:has(#select-tasks:checked) #settings-tasks,
+.app:has(#select-calendar:checked) #settings-calendar,
+.app:has(#select-progress:checked) #settings-progress,
+.app:has(#select-goals:checked) #settings-goals,
+.app:has(#select-clock:checked) #settings-clock,
+.app:has(#select-countdown:checked) #settings-countdown,
+.app:has(#select-text:checked) #settings-text,
+.app:has(#select-image:checked) #settings-image,
+.app:has(#select-table:checked) #settings-table,
+.app:has(#select-weather:checked) #settings-weather,
+.app:has(#select-habits:checked) #settings-habits {
+  display: block;
+}
+
+/* ---------- Layers ---------- */
+.layers li {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 34px;
+  padding-left: 10px;
+  border-radius: 7px;
+}
+
+.layers li:hover {
+  background: var(--surface-hover);
+}
+
+.layers li > .icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  color: var(--text-muted);
+}
+
+.layers li span {
+  flex: 1;
+}
+
+.layers .icon-button {
+  width: 28px;
+  height: 28px;
+}
+
+.layers .icon-button .icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* Each toggle holds two icons: the normal state, then the active one. */
+.layers .icon-button .icon + .icon,
+.layers .icon-button:has(:checked) .icon:not(.icon + .icon) {
+  display: none;
+}
+
+.layers .icon-button:has(:checked) .icon + .icon {
+  display: block;
+}
+
+/* ---------- Canvas breakpoints (follow the device preview) ---------- */
+@container canvas (max-width: 730px) {
+  .widget--wide {
+    --span: 12 !important;
+  }
+
+  .widget--half {
+    --span: 6 !important;
+  }
+
+  .widget--wide .actions {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@container canvas (max-width: 560px) {
+  .widget {
+    --span: 12 !important;
+  }
+
+  .greeting__title {
+    font-size: 26px;
+  }
+}
+
+/* ---------- Window breakpoints ---------- */
+@media (max-width: 1240px) {
+  .button--collapsible {
+    width: 40px;
+    padding: 0;
+  }
+
+  .button--collapsible .button__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 1120px) {
+  .properties {
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 800px) {
+  .topbar__side {
+    flex: 1 1 auto;
+  }
+
+  .library__groups {
+    display: flex;
+    gap: 4px;
+    margin-inline: -16px;
+    padding: 2px 16px 6px;
+    overflow-x: auto;
+  }
+
+  .library__group summary {
+    display: none;
+  }
+
+  .library__list {
+    display: flex;
+  }
+
+  .library__item {
+    width: auto;
+  }
+
+  .library__item .icon:last-child,
+  .saved-layouts {
+    display: none;
+  }
+
+  .main--editor {
+    padding: 0 12px 12px;
+  }
+
+  .canvas-toolbar {
+    margin: 0 -12px;
+    padding-inline: 12px;
+  }
+
+  .canvas {
+    padding: 16px;
+  }
+}
+
+/* The device preview needs room to be meaningful. */
+@media (max-width: 560px) {
+  .device-switch {
+    display: none;
+  }
+}

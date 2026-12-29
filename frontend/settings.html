@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Settings · Dashboard Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="./src/styles/globals.css">
+    <link rel="stylesheet" href="./src/styles/pages.css">
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <svg class="brand__mark" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+            <path d="M9 2h9a8 8 0 0 1 0 16h-5v-5h5a3 3 0 0 0 0-6H9a2 2 0 0 0-2 2v13a4 4 0 0 1-4 4V8a6 6 0 0 1 6-6z"/>
+          </svg>
+          Dashboard Studio
+        </div>
+
+        <nav class="nav" aria-label="Main">
+          <a class="nav__link" href="index.html">
+            <svg class="icon" aria-hidden="true"><use href="#icon-dashboard"></use></svg>
+            Dashboard
+          </a>
+          <a class="nav__link" href="templates.html">
+            <svg class="icon" aria-hidden="true"><use href="#icon-template"></use></svg>
+            Templates
+          </a>
+          <a class="nav__link" href="settings.html" aria-current="page">
+            <svg class="icon" aria-hidden="true"><use href="#icon-settings"></use></svg>
+            Settings
+          </a>
+        </nav>
+      </aside>
+
+      <header class="topbar">
+        <h1 class="topbar__title">Settings</h1>
+        <button class="button button--primary" type="button">Save Changes</button>
+      </header>
+
+      <main class="main">
+        <div class="page settings">
+          <nav class="settings__nav" aria-label="Settings sections">
+            <a href="#appearance">Appearance</a>
+            <a href="#default-dashboard">Default dashboard</a>
+            <a href="#editor">Editor preferences</a>
+            <a href="#grid">Grid settings</a>
+            <a href="#account">Account</a>
+          </nav>
+
+          <div class="settings__sections">
+            <section class="settings__section" id="appearance">
+              <h3>Appearance</h3>
+              <p>How Dashboard Studio looks on this device.</p>
+              <div class="setting">
+                <label for="theme"><span class="setting__name">Theme</span> <span class="setting__hint">Dark is the only finished theme so far.</span></label>
+                <select class="select" id="theme"><option>Dark</option></select>
+              </div>
+              <fieldset class="setting">
+                <legend class="visually-hidden">Accent color</legend>
+                <span aria-hidden="true"><span class="setting__name">Accent color</span> <span class="setting__hint">Used for buttons, links and selection.</span></span>
+                <div class="swatches">
+                  <label class="swatch" style="--swatch: var(--accent)" title="Purple"><input class="visually-hidden" type="radio" name="app-accent" checked><span class="visually-hidden">Purple</span></label>
+                  <label class="swatch" style="--swatch: var(--blue)" title="Blue"><input class="visually-hidden" type="radio" name="app-accent"><span class="visually-hidden">Blue</span></label>
+                  <label class="swatch" style="--swatch: var(--green)" title="Green"><input class="visually-hidden" type="radio" name="app-accent"><span class="visually-hidden">Green</span></label>
+                  <label class="swatch" style="--swatch: var(--orange)" title="Orange"><input class="visually-hidden" type="radio" name="app-accent"><span class="visually-hidden">Orange</span></label>
+                  <label class="swatch" style="--swatch: var(--pink)" title="Pink"><input class="visually-hidden" type="radio" name="app-accent"><span class="visually-hidden">Pink</span></label>
+                </div>
+              </fieldset>
+              <div class="setting">
+                <label for="density"><span class="setting__name">Density</span> <span class="setting__hint">Spacing in lists and panels.</span></label>
+                <select class="select" id="density"><option>Comfortable</option><option>Compact</option></select>
+              </div>
+            </section>
+
+            <section class="settings__section" id="default-dashboard">
+              <h3>Default dashboard</h3>
+              <p>What you see when the app opens.</p>
+              <div class="setting">
+                <label for="open-with"><span class="setting__name">Open with</span> <span class="setting__hint">The dashboard loaded at startup.</span></label>
+                <select class="select" id="open-with"><option>My Dashboard</option><option>Last opened</option></select>
+              </div>
+              <div class="setting">
+                <label for="start-preview"><span class="setting__name">Start in preview</span> <span class="setting__hint">Hide editing controls until you choose to edit.</span></label>
+                <input class="switch" id="start-preview" type="checkbox" role="switch">
+              </div>
+            </section>
+
+            <section class="settings__section" id="editor">
+              <h3>Editor preferences</h3>
+              <p>How the editor behaves while you work.</p>
+              <div class="setting">
+                <label for="autosave"><span class="setting__name">Autosave</span> <span class="setting__hint">Save changes as you make them.</span></label>
+                <input class="switch" id="autosave" type="checkbox" role="switch">
+              </div>
+              <div class="setting">
+                <label for="outlines"><span class="setting__name">Show widget outlines</span> <span class="setting__hint">Highlight a widget when you point at it.</span></label>
+                <input class="switch" id="outlines" type="checkbox" role="switch" checked>
+              </div>
+              <div class="setting">
+                <label for="confirm-delete"><span class="setting__name">Confirm before deleting</span> <span class="setting__hint">Ask before a widget is removed.</span></label>
+                <input class="switch" id="confirm-delete" type="checkbox" role="switch" checked>
+              </div>
+            </section>
+
+            <section class="settings__section" id="grid">
+              <h3>Grid settings</h3>
+              <p>Defaults for new dashboards.</p>
+              <div class="setting">
+                <label for="columns"><span class="setting__name">Columns</span> <span class="setting__hint">How many columns widgets can span.</span></label>
+                <input class="input" id="columns" type="number" min="1" max="24" value="12">
+              </div>
+              <div class="setting">
+                <label for="row-height"><span class="setting__name">Row height</span> <span class="setting__hint">In pixels.</span></label>
+                <input class="input" id="row-height" type="number" min="20" max="200" value="80">
+              </div>
+              <div class="setting">
+                <label for="gap"><span class="setting__name">Gap</span> <span class="setting__hint">Space between widgets, in pixels.</span></label>
+                <input class="input" id="gap" type="number" min="0" max="48" value="18">
+              </div>
+              <div class="setting">
+                <label for="snap"><span class="setting__name">Snap to grid</span> <span class="setting__hint">Align widgets to columns as they move.</span></label>
+                <input class="switch" id="snap" type="checkbox" role="switch" checked>
+              </div>
+            </section>
+
+            <section class="settings__section" id="account">
+              <h3>Account</h3>
+              <p>Accounts aren't available yet. Your profile and sign-in options will appear here.</p>
+
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Icon definitions, referenced above with <use href="#icon-name"> -->
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="icon-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+      <symbol id="icon-template" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="1"/><rect x="3" y="14" width="9" height="7" rx="1"/><rect x="16" y="14" width="5" height="7" rx="1"/></symbol>
+      <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+    </svg>
+  </body>
+</html>

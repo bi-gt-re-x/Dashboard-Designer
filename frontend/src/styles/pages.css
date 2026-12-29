@@ -1,0 +1,433 @@
+/* All Dashboards, Widgets, Templates, Settings, and the editor states page. */
+
+.page {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: 32px 28px 48px;
+}
+
+.page__intro {
+  margin-bottom: 24px;
+}
+
+.page__intro h2 {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.page__intro p {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.page__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.page__toolbar .search {
+  flex: 0 1 280px;
+}
+
+.page__toolbar .select {
+  width: auto;
+  margin-left: auto;
+}
+
+/* ---------- Cards: dashboards and templates ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color 150ms;
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+.card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px 18px;
+}
+
+.card__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card__title h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* The dashboard name link covers the whole card. */
+.card__title h3 a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.card__title .icon-button {
+  z-index: 1;
+  margin-right: -8px;
+}
+
+.card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-faint);
+  font-size: 13px;
+}
+
+.card__description {
+  color: var(--text-muted);
+}
+
+.card__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.card__error {
+  display: grid;
+  aspect-ratio: 16 / 9;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  background: var(--canvas);
+  color: var(--danger);
+}
+
+.card--new {
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 220px;
+  border-style: dashed;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.card--new:hover {
+  color: var(--text);
+}
+
+.card--new .icon {
+  width: 24px;
+  height: 24px;
+  color: var(--accent);
+}
+
+/* ---------- Layout thumbnails ---------- */
+.thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid var(--border);
+  background: var(--canvas);
+}
+
+.dialog .thumb {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.thumb-block { fill: var(--surface-raised); }
+.thumb-ink { fill: light-dark(#b6bbcf, #4a506c); }
+.thumb-item { fill: light-dark(#dfe3ee, #30364f); }
+.thumb-tone { fill: var(--tone); }
+.thumb-line { fill: none; stroke: var(--tone); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.thumb-track { fill: none; stroke: var(--track); stroke-width: 7; }
+.thumb-ring { fill: none; stroke: var(--tone); stroke-width: 7; stroke-linecap: round; }
+
+/* ---------- Category filters: hide whatever doesn't match ---------- */
+.filters {
+  margin-bottom: 24px;
+}
+
+.page:has(#category-productivity:checked) [data-category]:not([data-category="productivity"]),
+.page:has(#category-work:checked) [data-category]:not([data-category="work"]),
+.page:has(#category-education:checked) [data-category]:not([data-category="education"]),
+.page:has(#category-personal:checked) [data-category]:not([data-category="personal"]),
+.page:has(#category-custom:checked) [data-category]:not([data-category="custom"]),
+.page:has(#category-charts:checked) [data-category]:not([data-category="charts"]),
+.page:has(#category-planning:checked) [data-category]:not([data-category="planning"]),
+.page:has(#category-content:checked) [data-category]:not([data-category="content"]) {
+  display: none;
+}
+
+/* ---------- Template preview dialog ---------- */
+.template-preview {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 22px;
+}
+
+.template-preview ul {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--text-muted);
+}
+
+.template-preview li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.template-preview li .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
+
+/* ---------- Widget library ---------- */
+.widget-library {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 28px 20px;
+}
+
+.library-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.library-entry .widget {
+  flex: 1;
+  min-height: 250px;
+}
+
+.library-entry .widget:has(> .widget__select:checked) {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.library-entry__info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.library-entry__info h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.library-entry__info p {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.properties__intro {
+  display: grid;
+  gap: 12px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.properties__intro h2 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.properties__intro p {
+  color: var(--text-muted);
+}
+
+/* ---------- Settings ---------- */
+.settings {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 720px);
+  gap: 36px;
+}
+
+.settings__nav {
+  position: sticky;
+  top: 24px;
+  display: grid;
+  gap: 2px;
+  align-self: start;
+}
+
+.settings__nav a {
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.settings__nav a:hover {
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+.settings__sections {
+  display: grid;
+  gap: 20px;
+}
+
+.settings__section {
+  padding: 20px 22px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  scroll-margin-top: 24px;
+}
+
+.settings__section h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.settings__section > p {
+  margin-bottom: 14px;
+  color: var(--text-muted);
+}
+
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 64px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.setting__name {
+  display: block;
+  font-weight: 500;
+}
+
+.setting__hint {
+  display: block;
+  color: var(--text-faint);
+  font-size: 13px;
+}
+
+.setting .select {
+  width: 210px;
+}
+
+.setting .input {
+  width: 100px;
+}
+
+.setting .meter {
+  width: 210px;
+}
+
+/* ---------- Editor states reference ---------- */
+.states {
+  display: grid;
+  gap: 36px;
+}
+
+.state h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.state > p {
+  margin: 2px 0 14px;
+  color: var(--text-muted);
+}
+
+.state code {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--surface-raised);
+  font: 12px ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+.state__stage {
+  padding: 30px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--canvas);
+}
+
+.state__stack {
+  display: grid;
+  gap: 14px;
+}
+
+.state__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1000px) {
+  .settings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settings__nav {
+    display: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .page {
+    padding: 24px 16px 40px;
+  }
+
+  .widget-library {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .template-preview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .setting {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .state__stage {
+    padding: 24px 14px;
+  }
+
+  .state .section__grid > * {
+    --span: 12 !important;
+  }
+}
