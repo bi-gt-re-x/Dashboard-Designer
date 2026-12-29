@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Widgets · Dashboard Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="./src/styles/globals.css">
+    <link rel="stylesheet" href="./src/styles/components.css">
+    <link rel="stylesheet" href="./src/styles/widgets.css">
+    <link rel="stylesheet" href="./src/styles/editor.css">
+    <link rel="stylesheet" href="./src/styles/pages.css">
+  </head>
+  <body>
+    <div class="app app--panel">
+      <aside class="sidebar">
+        <div class="brand">
+          <svg class="brand__mark" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+            <path d="M9 2h9a8 8 0 0 1 0 16h-5v-5h5a3 3 0 0 0 0-6H9a2 2 0 0 0-2 2v13a4 4 0 0 1-4 4V8a6 6 0 0 1 6-6z"/>
+          </svg>
+          Dashboard Studio
+        </div>
+
+        <nav class="nav" aria-label="Main">
+          <a class="nav__link" href="index.html">
+            <svg class="icon" aria-hidden="true"><use href="#icon-dashboard"></use></svg>
+            Dashboard
+          </a>
+          <a class="nav__link" href="dashboards.html">
+            <svg class="icon" aria-hidden="true"><use href="#icon-grid"></use></svg>
+            All Dashboards
+          </a>
+          <a class="nav__link" href="widgets.html" aria-current="page">
+            <svg class="icon" aria-hidden="true"><use href="#icon-widgets"></use></svg>
+            Widgets
+          </a>
+          <a class="nav__link" href="templates.html">
+            <svg class="icon" aria-hidden="true"><use href="#icon-template"></use></svg>
+            Templates
+          </a>
+          <a class="nav__link" href="settings.html">
+            <svg class="icon" aria-hidden="true"><use href="#icon-settings"></use></svg>
+            Settings
+          </a>
+        </nav>
+      </aside>
+      <header class="topbar">
+        <h1 class="topbar__title">Widgets</h1>
+        <div class="topbar__actions">
+          <button class="button" type="button" command="show-modal" commandfor="custom-widget"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Create Custom Widget</button>
+        </div>
+      </header>
+
+      <main class="main">
+        <div class="page">
+          <div class="page__intro">
+            <h2>Widget library</h2>
+            <p>Select a widget to see what you can configure.</p>
+          </div>
+          <div class="page__toolbar">
+            <label class="search"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><input class="input" type="search" placeholder="Search widgets" aria-label="Search widgets"></label>
+            <fieldset class="segmented segmented--wrap">
+              <legend class="visually-hidden">Filter by category</legend>
+              <label class="segmented__option">
+                <input class="visually-hidden" type="radio" name="category" id="category-all" checked>
+                All
+              </label>
+              <label class="segmented__option">
+                <input class="visually-hidden" type="radio" name="category" id="category-charts">
+                Data
+              </label>
+              <label class="segmented__option">
+                <input class="visually-hidden" type="radio" name="category" id="category-planning">
+                Planning
+              </label>
+              <label class="segmented__option">
+                <input class="visually-hidden" type="radio" name="category" id="category-content">
+                Content
+              </label>
+            </fieldset>
+          </div>
+          <div class="widget-library">
+            <div class="library-entry" data-category="charts">
+              <article class="widget stat">
+                <input class="widget__select" type="radio" name="selected-widget" id="select-stats" aria-label="Select Stats Card" checked>
+                <header class="stat__header">
+                  <span class="stat__icon"><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg></span>
+                  <h3>Focus Time</h3>
+                </header>
+                <p class="stat__value">3h 24m</p>
+                <p class="stat__change"><strong><svg class="icon" aria-hidden="true"><use href="#icon-up"></use></svg>12%</strong> vs. yesterday</p>
+                <svg class="stat__sparkline" viewBox="0 0 300 52" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="area" d="M0 40 C25 40 30 30 55 32 S95 44 120 36 S160 22 185 28 S225 34 245 22 S280 10 300 8 V52 H0 Z"/>
+                  <path class="line" d="M0 40 C25 40 30 30 55 32 S95 44 120 36 S160 22 185 28 S225 34 245 22 S280 10 300 8"/>
+                </svg>
+              </article>
+              <div class="library-entry__info">
+                <div><h3>Stats Card</h3> <p>Show one number and how it is changing.</p></div>
+                <button class="button button--small" type="button" aria-label="Add Stats Card"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add</button>
+              </div>
+            </div>
+
+            <div class="library-entry" data-category="charts">
+              <article class="widget">
+                <input class="widget__select" type="radio" name="selected-widget" id="select-line" aria-label="Select Line Chart">
+                <header class="widget__header">
+                  <h3 class="widget__title">Tasks Completed</h3>
+                  <select class="select select--compact" aria-label="Period"><option>Last 7 days</option><option>Last 30 days</option></select>
+                </header>
+                <div class="chart">
+                  <ul class="chart__scale" aria-hidden="true">
+                    <li><span>8</span></li>
+                    <li><span>6</span></li>
+                    <li><span>4</span></li>
+                    <li><span>2</span></li>
+                    <li><span>0</span></li>
+                  </ul>
+                  <svg class="chart__line" viewBox="0 0 700 100" preserveAspectRatio="none" aria-hidden="true">
+                    <polygon points="50,100 50,50 150,25 250,37.5 350,75 450,62.5 550,25 650,0 650,100"/>
+                    <polyline points="50,50 150,25 250,37.5 350,75 450,62.5 550,25 650,0"/>
+                  </svg>
+                  <ol class="chart__plot" aria-label="Tasks completed per day">
+                    <li class="chart__point" style="--value: 50.0%">
+                      <span class="chart__label">Wed</span>
+                      <span class="chart__dot"></span>
+                      <span class="chart__tooltip">4 tasks</span>
+                      <label class="chart__hit" for="select-line"></label>
+                    </li>
+                    <li class="chart__point" style="--value: 75.0%">
+                      <span class="chart__label">Thu</span>
+                      <span class="chart__dot"></span>
+                      <span class="chart__tooltip">6 tasks</span>
+                      <label class="chart__hit" for="select-line"></label>
+                    </li>
+                    <li class="chart__point" style="--value: 62.5%">
+                      <span class="chart__label">Fri</span>
+                      <span class="chart__dot"></span>
+                      <span class="chart__tooltip">5 tasks</span>
+                      <label class="chart__hit" for="select-line"></label>
+                    </li>
+                    <li class="chart__point" style="--value: 25.0%">
+                      <span class="chart__label">Sat</span>
+                      <span class="chart__dot"></span>
+                      <span class="chart__tooltip">2 tasks</span>
+                      <label class="chart__hit" for="select-line"></label>
+                    </li>
+                    <li class="chart__point" style="--value: 37.5%">
+                      <span class="chart__label">Sun</span>
+                      <span class="chart__dot"></span>
+                      <span class="chart__tooltip">3 tasks</span>
+                      <label class="chart__hit" for="select-line"></label>
+                    </li>
+                    <li class="chart__point" style="--value: 75.0%">
+                      <span class="chart__label">Mon</span>
+                      <span class="chart__dot"></span>
+                      <span class="chart__tooltip">6 tasks</span>
+                      <label class="chart__hit" for="select-line"></label>
+                    </li>
+                    <li class="chart__point chart__point--current" style="--value: 100.0%">
+                      <span class="chart__label">Tue</span>
+                      <span class="chart__dot"></span>
+                      <span class="chart__tooltip">8 tasks</span>
+                      <label class="chart__hit" for="select-line"></label>
+                    </li>
+                  </ol>
+                </div>
+              </article>
+              <div class="library-entry__info">
+                <div><h3>Line Chart</h3> <p>Show a trend over time.</p></div>
+                <button class="button button--small" type="button" aria-label="Add Line Chart"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add</button>
+              </div>
+            </div>
+
+            <div class="library-entry" data-category="charts">
+              <article class="widget">
+                <input class="widget__select" type="radio" name="selected-widget" id="select-bar" aria-label="Select Bar Chart">
+                <header class="widget__header">
+                  <h3 class="widget__title">Weekly Activity</h3>
+                  <select class="select select--compact" aria-label="Period"><option>Last 7 days</option><option>Last 30 days</option></select>
+                </header>
+                <div class="chart">
+                  <ul class="chart__scale" aria-hidden="true">
+                    <li><span>4h</span></li>
+                    <li><span>3h</span></li>
+                    <li><span>2h</span></li>
+                    <li><span>1h</span></li>
+                    <li><span>0h</span></li>
+                  </ul>
+                  <ol class="chart__plot" aria-label="Focus time per day">
+                    <li class="chart__point" style="--value: 56.2%">
+                      <span class="chart__label">Wed</span>
+                      <span class="chart__bar"></span>
+                      <span class="chart__tooltip">2h 15m</span>
+                      <label class="chart__hit" for="select-bar"></label>
+                    </li>
+                    <li class="chart__point" style="--value: 70.8%">
+                      <span class="chart__label">Thu</span>
+                      <span class="chart__bar"></span>
+                      <span class="chart__tooltip">2h 50m</span>
+                      <label class="chart__hit" for="select-bar"></label>
+                    </li>
+                    <li class="chart__point" style="--value: 47.9%">
+                      <span class="chart__label">Fri</span>
+                      <span class="chart__bar"></span>
+                      <span class="chart__tooltip">1h 55m</span>
+                      <label class="chart__hit" for="select-bar"></label>
+                    </li>
+                    <li class="chart__point" style="--value: 29.2%">
+                      <span class="chart__label">Sat</span>
+                      <span class="chart__bar"></span>
+                      <span class="chart__tooltip">1h 10m</span>
+                      <label class="chart__hit" for="select-bar"></label>
+                    </li>
+                    <li class="chart__point" style="--value: 39.6%">
+                      <span class="chart__label">Sun</span>
+                      <span class="chart__bar"></span>
+                      <span class="chart__tooltip">1h 35m</span>
+                      <label class="chart__hit" for="select-bar"></label>
+                    </li>
+                    <li class="chart__point" style="--value: 75.8%">
+                      <span class="chart__label">Mon</span>
+                      <span class="chart__bar"></span>
+                      <span class="chart__tooltip">3h 2m</span>
+                      <label class="chart__hit" for="select-bar"></label>
+                    </li>
+                    <li class="chart__point chart__point--current" style="--value: 85.0%">
+                      <span class="chart__label">Tue</span>
+                      <span class="chart__bar"></span>
+                      <span class="chart__tooltip">3h 24m</span>
+                      <label class="chart__hit" for="select-bar"></label>
+                    </li>
+                  </ol>
+                </div>
+              </article>
+              <div class="library-entry__info">
+                <div><h3>Bar Chart</h3> <p>Compare values side by side.</p></div>
+                <button class="button button--small" type="button" aria-label="Add Bar Chart"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add</button>
+              </div>
+            </div>
+
+            <div class="library-entry" data-category="charts">
+              <article class="widget">
+                <input class="widget__select" type="radio" name="selected-widget" id="select-pie" aria-label="Select Pie Chart">
+                <header class="widget__header">
+                  <h3 class="widget__title">Time by Category</h3>
+                </header>
+                <div class="pie">
+                  <svg class="pie__chart" viewBox="0 0 120 120" aria-hidden="true">
+                    <circle cx="60" cy="60" r="48" pathLength="100" style="--series: var(--series-1)" stroke-dasharray="44 56" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+                    <circle cx="60" cy="60" r="48" pathLength="100" style="--series: var(--series-2)" stroke-dasharray="29 71" stroke-dashoffset="-45" transform="rotate(-90 60 60)"/>
+                    <circle cx="60" cy="60" r="48" pathLength="100" style="--series: var(--series-3)" stroke-dasharray="14 86" stroke-dashoffset="-75" transform="rotate(-90 60 60)"/>
+                    <circle cx="60" cy="60" r="48" pathLength="100" style="--series: var(--series-4)" stroke-dasharray="9 91" stroke-dashoffset="-90" transform="rotate(-90 60 60)"/>
+                    <text x="60" y="62">16h 11m</text>
+                    <text class="pie__caption" x="60" y="75">last 7 days</text>
+                  </svg>
+                  <ul class="pie__legend">
+                    <li style="--series: var(--series-1)">Study <span class="hint">7h 17m</span> <strong>45%</strong></li>
+                    <li style="--series: var(--series-2)">Work <span class="hint">4h 51m</span> <strong>30%</strong></li>
+                    <li style="--series: var(--series-3)">Reading <span class="hint">2h 26m</span> <strong>15%</strong></li>
+                    <li style="--series: var(--series-4)">Planning <span class="hint">1h 37m</span> <strong>10%</strong></li>
+                  </ul>
+                </div>
+              </article>
+              <div class="library-entry__info">
+                <div><h3>Pie Chart</h3> <p>Show how a total splits into categories.</p></div>
+                <button class="button button--small" type="button" aria-label="Add Pie Chart"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add</button>
+              </div>
+            </div>
+
+            <div class="library-entry" data-category="charts">
+              <article class="widget">
+                <input class="widget__select" type="radio" name="selected-widget" id="select-progress" aria-label="Select Progress Bar">
+                <svg class="progress__art" viewBox="0 0 320 110" preserveAspectRatio="xMidYMax meet" aria-hidden="true" fill="var(--accent)">
+                  <path opacity=".25" d="M20 110 92 42l72 68z"/>
+                  <path opacity=".35" d="m172 110 66-58 62 58z"/>
+                  <path fill="var(--accent-solid)" d="m70 110 92-88 92 88z"/>
+                  <path fill="#e6e1ff" d="m162 22 30 29-13 9-10-8-10 11-11-10-15 4z"/>
+                  <path fill="none" stroke="var(--text-muted)" stroke-width="2" d="M162 24V3"/>
+                  <path d="M163 3h20l-6 6 6 6h-20z"/>
+                </svg>
+                <p class="progress__text"><strong>Keep going!</strong> 3h 49m left to reach your weekly focus goal.</p>
+                <div class="progress__footer">
+                  <p class="field__row"><span>16h 11m of 20h</span> <span>81%</span></p>
+                  <div class="meter" role="progressbar" aria-label="Weekly focus goal" aria-valuenow="81" aria-valuemin="0" aria-valuemax="100" style="--value: 81%"><span></span></div>
+                </div>
+              </article>
+              <div class="library-entry__info">
+                <div><h3>Progress Bar</h3> <p>Track progress toward one target.</p></div>
+                <button class="button button--small" type="button" aria-label="Add Progress Bar"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add</button>
+              </div>
+            </div>
+
+            <div class="library-entry" data-category="charts">
+              <article class="widget">
+                <input class="widget__select" type="radio" name="selected-widget" id="select-table" aria-label="Select Table">
+                <header class="widget__header">
+                  <h3 class="widget__title">Focus Sessions</h3>
+                </header>
+                <table class="data-table">
+                  <thead><tr><th scope="col">Session</th><th scope="col">Type</th><th scope="col">Time</th></tr></thead>
+                  <tbody>
+                    <tr><td>Project proposal</td><td>Work</td><td>1h 30m</td></tr>
+                    <tr><td>JavaScript basics</td><td>Study</td><td>1h 10m</td></tr>
+                    <tr><td>Chapter 3</td><td>Reading</td><td>44m</td></tr>
+                  </tbody>
+                </table>
+              </article>
+              <div class="library-entry__info">
+                <div><h3>Table</h3> <p>List structured information in rows.</p></div>
+                <button class="button button--small" type="button" aria-label="Add Table"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add</button>
+              </div>
+            </div>
+
+            <div class="library-entry" data-category="planning">
+              <article class="widget">
+                <input class="widget__select" type="radio" name="selected-widget" id="select-tasks" aria-label="Select Task List">
+                <header class="widget__header">
+                  <h3 class="widget__title">Upcoming Tasks</h3>
+                  <button class="text-link" type="button">View all <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></button>
+                </header>
+                <ul>
+                  <li class="tasks__item">
+                    <label class="checkbox"><input type="checkbox"><span>Review JavaScript basics</span></label>
+                    <span class="badge badge--accent">Today</span>
+                  </li>
+                  <li class="tasks__item">
+                    <label class="checkbox"><input type="checkbox"><span>Finish project proposal</span></label>
+                    <span class="badge badge--accent">Today</span>
+                  </li>
+                  <li class="tasks__item">
+                    <label class="checkbox"><input type="checkbox"><span>Read chapter 4</span></label>
+                    <span class="badge">Tomorrow</span>
+                  </li>
+                  <li class="tasks__item">
+                    <label class="checkbox"><input type="checkbox"><span>Plan next sprint</span></label>
+                    <span class="badge">Thu, May 1</span>
+                  </li>
+                </ul>
+              </article>
+              <div class="library-entry__info">
+                <div><h3>Task List</h3> <p>See and check off your tasks.</p></div>
+                <button class="button button--small" type="button" aria-label="Add Task List"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add</button>
+              </div>
+            </div>
+
+            <div class="library-entry" data-category="planning">
+              <article class="widget">
+                <input class="widget__select" type="radio" name="selected-widget" id="select-calendar" aria-label="Select Calendar">
+                <header class="widget__header">
+                  <h3 class="widget__title">April 2025</h3>
+                  <div class="calendar-nav">
+                    <button class="icon-button" type="button" aria-label="Previous month" title="Previous month"><svg class="icon" aria-hidden="true"><use href="#icon-left"></use></svg></button>
+                    <button class="icon-button" type="button" aria-label="Next month" title="Next month"><svg class="icon" aria-hidden="true"><use href="#icon-right"></use></svg></button>
+                  </div>
+                </header>
+                <table class="calendar">
+                  <thead>
+                    <tr><th scope="col">Sun</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="is-outside">30</td><td class="is-outside">31</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+                    <tr><td>6</td><td>7</td><td>8</td><td>9</td><td class="has-event">10</td><td>11</td><td>12</td></tr>
+                    <tr><td>13</td><td>14</td><td>15</td><td>16</td><td class="has-event">17</td><td>18</td><td>19</td></tr>
+                    <tr><td>20</td><td>21</td><td>22</td><td>23</td><td class="has-event">24</td><td>25</td><td>26</td></tr>
+                    <tr><td>27</td><td>28</td><td><span aria-current="date">29</span></td><td class="has-event">30</td><td class="is-outside">1</td><td class="is-outside">2</td><td class="is-outside">3</td></tr>
+                  </tbody>
+                </table>
+              </article>
+              <div class="library-entry__info">
+                <div><h3>Calendar</h3> <p>See the month and upcoming events.</p></div>
+                <button class="button button--small" type="button" aria-label="Add Calendar"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add</button>
+              </div>
+            </div>
+
+            <div class="library-entry" data-category="planning">
+              <article class="widget">
+                <input class="widget__select" type="radio" name="selected-widget" id="select-goals" aria-label="Select Goal Tracker">
+                <header class="widget__header">
+                  <h3 class="widget__title">Active Goals</h3>
+                  <button class="icon-button" type="button" aria-label="Add goal" title="Add goal"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg></button>
+                </header>
+                <ul class="goals">
+                  <li>
+                    <div class="field__row"><span>Read 12 books</span> <span class="field__value">42%</span></div>
+                    <div class="meter" role="progressbar" aria-label="Read 12 books" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100" style="--value: 42%"><span></span></div>
+                    <p class="hint">5 of 12 books, due Dec 31</p>
+                  </li>
+                  <li>
+                    <div class="field__row"><span>Finish React course</span> <span class="field__value">75%</span></div>
+                    <div class="meter" role="progressbar" aria-label="Finish React course" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="--value: 75%"><span></span></div>
+                    <p class="hint">18 of 24 lessons, due May 30</p>
+                  </li>
+                  <li>
+                    <div class="field__row"><span>Run 100 km</span> <span class="field__value">62%</span></div>
+                    <div class="meter" role="progressbar" aria-label="Run 100 km" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" style="--value: 62%"><span></span></div>
+                    <p class="hint">62 of 100 km, due Jun 15</p>
+                  </li>
+                </ul>
+              </article>
+              <div class="library-entry__info">
+                <div><h3>Goal Tracker</h3> <p>Follow several goals at once.</p></div>
+                <button class="button button--small" type="button" aria-label="Add Goal Tracker"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add</button>
+              </div>
+            </div>
+
+            <div class="library-entry" data-category="planning">
+              <article class="widget">
+                <input class="widget__select" type="radio" name="selected-widget" id="select-habits" aria-label="Select Habit Tracker">
+                <header class="widget__header">
+                  <h3 class="widget__title">Habits</h3>
+                  <span class="badge badge--accent">19 of 28 done</span>
+                </header>
+                <table class="habits">
+                  <thead>
+                    <tr><td></td><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Read 20 min</th>
+                      <td><input type="checkbox" aria-label="Read 20 min, Wednesday" checked></td>
+                      <td><input type="checkbox" aria-label="Read 20 min, Thursday" checked></td>
+                      <td><input type="checkbox" aria-label="Read 20 min, Friday" checked></td>
+                      <td><input type="checkbox" aria-label="Read 20 min, Saturday" checked></td>
+                      <td><input type="checkbox" aria-label="Read 20 min, Sunday" checked></td>
+                      <td><input type="checkbox" aria-label="Read 20 min, Monday"></td>
+                      <td><input type="checkbox" aria-label="Read 20 min, Tuesday" checked></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Exercise</th>
+                      <td><input type="checkbox" aria-label="Exercise, Wednesday" checked></td>
+                      <td><input type="checkbox" aria-label="Exercise, Thursday"></td>
+                      <td><input type="checkbox" aria-label="Exercise, Friday" checked></td>
+                      <td><input type="checkbox" aria-label="Exercise, Saturday"></td>
+                      <td><input type="checkbox" aria-label="Exercise, Sunday" checked></td>
+                      <td><input type="checkbox" aria-label="Exercise, Monday" checked></td>
+                      <td><input type="checkbox" aria-label="Exercise, Tuesday"></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Meditate</th>
+                      <td><input type="checkbox" aria-label="Meditate, Wednesday" checked></td>
+                      <td><input type="checkbox" aria-label="Meditate, Thursday" checked></td>
+                      <td><input type="checkbox" aria-label="Meditate, Friday"></td>
+                      <td><input type="checkbox" aria-label="Meditate, Saturday" checked></td>
+                      <td><input type="checkbox" aria-label="Meditate, Sunday" checked></td>
+                      <td><input type="checkbox" aria-label="Meditate, Monday" checked></td>
+                      <td><input type="checkbox" aria-label="Meditate, Tuesday" checked></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">No phone in bed</th>
+                      <td><input type="checkbox" aria-label="No phone in bed, Wednesday"></td>
+                      <td><input type="checkbox" aria-label="No phone in bed, Thursday" checked></td>
+                      <td><input type="checkbox" aria-label="No phone in bed, Friday" checked></td>
+                      <td><input type="checkbox" aria-label="No phone in bed, Saturday"></td>
+                      <td><input type="checkbox" aria-label="No phone in bed, Sunday"></td>
+                      <td><input type="checkbox" aria-label="No phone in bed, Monday" checked></td>
+                      <td><input type="checkbox" aria-label="No phone in bed, Tuesday"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+              <div class="library-entry__info">
+                <div><h3>Habit Tracker</h3> <p>Check off habits you repeat.</p></div>
+                <button class="button button--small" type="button" aria-label="Add Habit Tracker"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add</button>
+              </div>
+            </div>
+
+            <div class="library-entry" data-category="planning">
+              <article class="widget">
+                <input class="widget__select" type="radio" name="selected-widget" id="select-countdown" aria-label="Select Countdown">
+                <header class="widget__header">
+                  <h3 class="widget__title">Final Exam</h3>
+                </header>
+                <ul class="countdown">
+                  <li><strong>12</strong> <span>days</span></li>
+                  <li><strong>23</strong> <span>hours</span></li>
+                  <li><strong>18</strong> <span>min</span></li>
+                  <li><strong>52</strong> <span>sec</span></li>
+                </ul>
+                <p class="hint">Mon, May 12, 2025 at 9:00 AM</p>
+              </article>
+              <div class="library-entry__info">
+                <div><h3>Countdown</h3> <p>Count down to an event.</p></div>
+                <button class="button button--small" type="button" aria-label="Add Countdown"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add</button>
+              </div>
+            </div>
+
+            <div class="library-entry" data-category="content">
+              <article class="widget">
+                <input class="widget__select" type="radio" name="selected-widget" id="select-text" aria-label="Select Text Block">
+                <header class="widget__header">
+                  <h3 class="widget__title">This Week</h3>
+                </header>
+                <div class="note">
+                  <p>Focus on finishing the proposal before starting anything new.</p>
+                  <ul>
+                    <li>Send the draft by Wednesday</li>
+                    <li>Book a study room for Friday</li>
+                    <li>Leave Sunday free</li>
+                  </ul>
+                </div>
+              </article>
+              <div class="library-entry__info">
+                <div><h3>Text Block</h3> <p>Add a note or a heading.</p></div>
+                <button class="button button--small" type="button" aria-label="Add Text Block"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add</button>
+              </div>
+            </div>
+
+            <div class="library-entry" data-category="content">
+              <article class="widget image-widget">
+                <input class="widget__select" type="radio" name="selected-widget" id="select-image" aria-label="Select Image">
+                <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Hills at dusk under a low sun">
+                  <path fill="#3d3f7a" d="M0 0h400v260H0z"/>
+                  <path fill="#7d5a94" d="M0 90h400v170H0z"/>
+                  <path fill="#c97a86" d="M0 140h400v120H0z"/>
+                  <circle cx="278" cy="142" r="30" fill="#ffd9a0"/>
+                  <path fill="#4d4478" d="M0 170c60-34 104-30 160 0s120 18 240-24v114H0z"/>
+                  <path fill="#2f2f5a" d="M0 208c90-36 150-6 220 2s120-18 180-26v76H0z"/>
+                  <path fill="#1c1d3b" d="M0 236c120-26 240 12 400-12v36H0z"/>
+                </svg>
+                <figcaption>Weekend hike</figcaption>
+              </article>
+              <div class="library-entry__info">
+                <div><h3>Image</h3> <p>Show a picture.</p></div>
+                <button class="button button--small" type="button" aria-label="Add Image"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add</button>
+              </div>
+            </div>
+
+            <div class="library-entry" data-category="content">
+              <article class="widget">
+                <input class="widget__select" type="radio" name="selected-widget" id="select-clock" aria-label="Select Clock">
+                <header class="widget__header">
+                  <h3 class="widget__title">Local Time</h3>
+                </header>
+                <div class="clock">
+                  <svg class="clock__face" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="50" r="48"/>
+                    <path stroke-width="2" d="M50 7v5M93 50h-5M50 93v-5M7 50h5"/>
+                    <path stroke-width="4" d="M50 50V27" transform="rotate(290 50 50)"/>
+                    <path stroke-width="3" d="M50 50V16" transform="rotate(246 50 50)"/>
+                    <path class="second" stroke-width="1.5" d="M50 58V13" transform="rotate(48 50 50)"/>
+                  </svg>
+                  <div>
+                    <p class="clock__time">9:41 AM</p>
+                    <p class="hint">Tuesday, April 29</p>
+                    <p class="hint">Pacific Time</p>
+                  </div>
+                </div>
+              </article>
+              <div class="library-entry__info">
+                <div><h3>Clock</h3> <p>Show the current time.</p></div>
+                <button class="button button--small" type="button" aria-label="Add Clock"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add</button>
+              </div>
+            </div>
+
+            <div class="library-entry" data-category="content">
+              <article class="widget">
+                <input class="widget__select" type="radio" name="selected-widget" id="select-weather" aria-label="Select Weather">
+                <header class="widget__header">
+                  <h3 class="widget__title">San Francisco</h3>
+                </header>
+                <div class="weather__now">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-weather"></use></svg>
+                  <div>
+                    <strong>18°</strong>
+                    <p class="hint">Partly cloudy, high of 21°</p>
+                  </div>
+                </div>
+                <ul class="weather__forecast">
+                  <li>Wed <svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg> <strong>22°</strong></li>
+                  <li>Thu <svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg> <strong>23°</strong></li>
+                  <li>Fri <svg class="icon" aria-hidden="true"><use href="#icon-cloud"></use></svg> <strong>19°</strong></li>
+                  <li>Sat <svg class="icon" aria-hidden="true"><use href="#icon-rain"></use></svg> <strong>16°</strong></li>
+                </ul>
+              </article>
+              <div class="library-entry__info">
+                <div><h3>Weather</h3> <p>Show conditions and a short forecast.</p></div>
+                <button class="button button--small" type="button" aria-label="Add Weather"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <aside class="properties" aria-label="Selected widget">
+        <!-- One block per widget type; only the selected one is shown. -->
+
+        <div class="properties__widget" id="settings-stats">
+          <div class="properties__intro">
+            <h2>Stats Card</h2>
+            <p>Show one number and how it is changing. Starts at 4 columns by 2 rows.</p>
+            <button class="button button--primary button--block" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add to My Dashboard</button>
+          </div>
+          <section class="properties__group">
+            <h3 class="section-title">Settings</h3>
+            <div class="field">
+              <label class="field__label" for="stats-option-1">Metric</label>
+              <select class="select" id="stats-option-1"><option>Focus time</option><option>Tasks completed</option><option>Productivity score</option><option>Pomodoros</option></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="stats-option-2">Data source</label>
+              <select class="select" id="stats-option-2"><option>Focus sessions</option><option>Tasks</option><option>Habits</option><option>Imported file</option></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="stats-option-3">Date range</label>
+              <select class="select" id="stats-option-3"><option>Last 7 days</option><option>Last 30 days</option><option>This month</option><option>This year</option><option>Custom range</option></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="stats-option-4">Compare with</label>
+              <select class="select" id="stats-option-4"><option>Previous day</option><option>Previous week</option><option>Nothing</option></select>
+            </div>
+            <div class="field__row"><label for="stats-option-5">Show trend line</label> <input class="switch" id="stats-option-5" type="checkbox" role="switch" checked></div>
+          </section>
+        </div>
+
+        <div class="properties__widget" id="settings-line">
+          <div class="properties__intro">
+            <h2>Line Chart</h2>
+            <p>Show a trend over time. Starts at 6 columns by 4 rows.</p>
+            <button class="button button--primary button--block" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add to My Dashboard</button>
+          </div>
+          <section class="properties__group">
+            <h3 class="section-title">Settings</h3>
+            <div class="field">
+              <span class="field__label" aria-hidden="true">Chart type</span>
+              <fieldset class="segmented">
+                <legend class="visually-hidden">Chart type</legend>
+                <label class="segmented__option">
+                  <input class="visually-hidden" type="radio" name="line-option-1" id="line-option-1-line" checked>
+                  Line
+                </label>
+                <label class="segmented__option">
+                  <input class="visually-hidden" type="radio" name="line-option-1" id="line-option-1-bar">
+                  Bar
+                </label>
+                <label class="segmented__option">
+                  <input class="visually-hidden" type="radio" name="line-option-1" id="line-option-1-area">
+                  Area
+                </label>
+              </fieldset>
+            </div>
+            <div class="field">
+              <label class="field__label" for="line-option-2">Metric</label>
+              <select class="select" id="line-option-2"><option>Tasks completed</option><option>Focus time</option><option>Productivity score</option></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="line-option-3">Data source</label>
+              <select class="select" id="line-option-3"><option>Focus sessions</option><option>Tasks</option><option>Habits</option><option>Imported file</option></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="line-option-4">Date range</label>
+              <select class="select" id="line-option-4"><option>Last 7 days</option><option>Last 30 days</option><option>This month</option><option>This year</option><option>Custom range</option></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="line-option-5">Group by</label>
+              <select class="select" id="line-option-5"><option>Day</option><option>Week</option><option>Month</option></select>
+            </div>
+            <div class="field__row"><label for="line-option-6">Show points</label> <input class="switch" id="line-option-6" type="checkbox" role="switch"></div>
+            <div class="field__row"><label for="line-option-7">Start axis at zero</label> <input class="switch" id="line-option-7" type="checkbox" role="switch" checked></div>
+          </section>
+        </div>
+
+        <div class="properties__widget" id="settings-bar">
+          <div class="properties__intro">
+            <h2>Bar Chart</h2>
+            <p>Compare values side by side. Starts at 7 columns by 4 rows.</p>
+            <button class="button button--primary button--block" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add to My Dashboard</button>
+          </div>
+          <section class="properties__group">
+            <h3 class="section-title">Settings</h3>
+            <div class="field">
+              <span class="field__label" aria-hidden="true">Chart type</span>
+              <fieldset class="segmented">
+                <legend class="visually-hidden">Chart type</legend>
+                <label class="segmented__option">
+                  <input class="visually-hidden" type="radio" name="bar-option-1" id="bar-option-1-bar" checked>
+                  Bar
+                </label>
+                <label class="segmented__option">
+                  <input class="visually-hidden" type="radio" name="bar-option-1" id="bar-option-1-line">
+                  Line
+                </label>
+                <label class="segmented__option">
+                  <input class="visually-hidden" type="radio" name="bar-option-1" id="bar-option-1-area">
+                  Area
+                </label>
+              </fieldset>
+            </div>
+            <div class="field">
+              <label class="field__label" for="bar-option-2">Metric</label>
+              <select class="select" id="bar-option-2"><option>Focus time</option><option>Tasks completed</option><option>Productivity score</option><option>Pomodoros</option></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="bar-option-3">Data source</label>
+              <select class="select" id="bar-option-3"><option>Focus sessions</option><option>Tasks</option><option>Habits</option><option>Imported file</option></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="bar-option-4">Date range</label>
+              <select class="select" id="bar-option-4"><option>Last 7 days</option><option>Last 30 days</option><option>This month</option><option>This year</option><option>Custom range</option></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="bar-option-5">Group by</label>
+              <select class="select" id="bar-option-5"><option>Day</option><option>Week</option><option>Category</option></select>
+            </div>
+            <div class="field__row"><label for="bar-option-6">Highlight today</label> <input class="switch" id="bar-option-6" type="checkbox" role="switch" checked></div>
+            <div class="field__row"><label for="bar-option-7">Show values on bars</label> <input class="switch" id="bar-option-7" type="checkbox" role="switch"></div>
+          </section>
+        </div>
+
+        <div class="properties__widget" id="settings-pie">
+          <div class="properties__intro">
+            <h2>Pie Chart</h2>
+            <p>Show how a total splits into categories. Starts at 5 columns by 4 rows.</p>
+            <button class="button button--primary button--block" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add to My Dashboard</button>
+          </div>
+          <section class="properties__group">
+            <h3 class="section-title">Settings</h3>
+            <div class="field">
+              <span class="field__label" aria-hidden="true">Style</span>
+              <fieldset class="segmented">
+                <legend class="visually-hidden">Style</legend>
+                <label class="segmented__option">
+                  <input class="visually-hidden" type="radio" name="pie-option-1" id="pie-option-1-donut" checked>
+                  Donut
+                </label>
+                <label class="segmented__option">
+                  <input class="visually-hidden" type="radio" name="pie-option-1" id="pie-option-1-pie">
+                  Pie
+                </label>
+              </fieldset>
+            </div>
+            <div class="field">
+              <label class="field__label" for="pie-option-2">Metric</label>
+              <select class="select" id="pie-option-2"><option>Focus time</option><option>Tasks completed</option><option>Productivity score</option><option>Pomodoros</option></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="pie-option-3">Data source</label>
+              <select class="select" id="pie-option-3"><option>Focus sessions</option><option>Tasks</option><option>Habits</option><option>Imported file</option></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="pie-option-4">Date range</label>
+              <select class="select" id="pie-option-4"><option>Last 7 days</option><option>Last 30 days</option><option>This month</option><option>This year</option><option>Custom range</option></select>
+            </div>
+            <fieldset class="field">
+              <legend class="field__label">Categories</legend>
+              <div class="checkbox-list">
+                <label class="checkbox"><input type="checkbox" checked> Study</label>
+                <label class="checkbox"><input type="checkbox" checked> Work</label>
+                <label class="checkbox"><input type="checkbox" checked> Reading</label>
+                <label class="checkbox"><input type="checkbox" checked> Planning</label>
+              </div>
+            </fieldset>
+            <div class="field__row"><label for="pie-option-6">Show legend</label> <input class="switch" id="pie-option-6" type="checkbox" role="switch" checked></div>
+          </section>
+        </div>
+
+        <div class="properties__widget" id="settings-progress">
+          <div class="properties__intro">
+            <h2>Progress Bar</h2>
+            <p>Track progress toward one target. Starts at 4 columns by 4 rows.</p>
+            <button class="button button--primary button--block" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add to My Dashboard</button>
+          </div>
+          <section class="properties__group">
+            <h3 class="section-title">Settings</h3>
+            <div class="field">
+              <label class="field__label" for="progress-option-1">Metric</label>
+              <select class="select" id="progress-option-1"><option>Focus time</option><option>Tasks completed</option><option>Productivity score</option><option>Pomodoros</option></select>
+            </div>
+            <div class="field__pair">
+              <div class="field">
+                <label class="field__label" for="progress-option-20">Target</label>
+                <input class="input" id="progress-option-20" type="number" value="20" min="1">
+              </div>
+              <div class="field">
+                <label class="field__label" for="progress-option-21">Unit</label>
+                <select class="select" id="progress-option-21"><option>Hours</option><option>Tasks</option><option>Sessions</option></select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="progress-option-3">Resets</label>
+              <select class="select" id="progress-option-3"><option>Every week</option><option>Every day</option><option>Every month</option><option>Never</option></select>
+            </div>
+            <div class="field">
+              <span class="field__label" aria-hidden="true">Style</span>
+              <fieldset class="segmented">
+                <legend class="visually-hidden">Style</legend>
+                <label class="segmented__option">
+                  <input class="visually-hidden" type="radio" name="progress-option-4" id="progress-option-4-bar" checked>
+                  Bar
+                </label>
+                <label class="segmented__option">
+                  <input class="visually-hidden" type="radio" name="progress-option-4" id="progress-option-4-ring">
+                  Ring
+                </label>
+              </fieldset>
+            </div>
+            <div class="field__row"><label for="progress-option-5">Show illustration</label> <input class="switch" id="progress-option-5" type="checkbox" role="switch" checked></div>
+          </section>
+        </div>
+
+        <div class="properties__widget" id="settings-table">
+          <div class="properties__intro">
+            <h2>Table</h2>
+            <p>List structured information in rows. Starts at 6 columns by 3 rows.</p>
+            <button class="button button--primary button--block" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add to My Dashboard</button>
+          </div>
+          <section class="properties__group">
+            <h3 class="section-title">Settings</h3>
+            <div class="field">
+              <label class="field__label" for="table-option-1">Data source</label>
+              <select class="select" id="table-option-1"><option>Focus sessions</option><option>Tasks</option><option>Habits</option><option>Imported file</option></select>
+            </div>
+            <fieldset class="field">
+              <legend class="field__label">Columns</legend>
+              <div class="checkbox-list">
+                <label class="checkbox"><input type="checkbox" checked> Session</label>
+                <label class="checkbox"><input type="checkbox" checked> Type</label>
+                <label class="checkbox"><input type="checkbox" checked> Time</label>
+                <label class="checkbox"><input type="checkbox"> Date</label>
+                <label class="checkbox"><input type="checkbox"> Notes</label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label class="field__label" for="table-option-3">Sort by</label>
+              <select class="select" id="table-option-3"><option>Longest first</option><option>Newest first</option><option>Name</option></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="table-option-4">Rows per page</label>
+              <input class="input" id="table-option-4" type="number" value="5" min="1">
+            </div>
+          </section>
+        </div>
+
+        <div class="properties__widget" id="settings-tasks">
+          <div class="properties__intro">
+            <h2>Task List</h2>
+            <p>See and check off your tasks. Starts at 5 columns by 4 rows.</p>
+            <button class="button button--primary button--block" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add to My Dashboard</button>
+          </div>
+          <section class="properties__group">
+            <h3 class="section-title">Settings</h3>
+            <div class="field">
+              <label class="field__label" for="tasks-option-1">List</label>
+              <select class="select" id="tasks-option-1"><option>All tasks</option><option>Study</option><option>Work</option></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="tasks-option-2">Show</label>
+              <select class="select" id="tasks-option-2"><option>Next 7 days</option><option>Due today</option><option>Overdue</option><option>Everything</option></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="tasks-option-3">Sort by</label>
+              <select class="select" id="tasks-option-3"><option>Due date</option><option>Priority</option><option>Date added</option></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="tasks-option-4">Tasks to show</label>
+              <input class="input" id="tasks-option-4" type="number" value="4" min="1">
+            </div>
+            <div class="field__row"><label for="tasks-option-5">Show completed tasks</label> <input class="switch" id="tasks-option-5" type="checkbox" role="switch"></div>
+          </section>
+        </div>
+
+        <div class="properties__widget" id="settings-calendar">
+          <div class="properties__intro">
+            <h2>Calendar</h2>
+            <p>See the month and upcoming events. Starts at 4 columns by 4 rows.</p>
+            <button class="button button--primary button--block" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add to My Dashboard</button>
+          </div>
+          <section class="properties__group">
+            <h3 class="section-title">Settings</h3>
+            <div class="field">
+              <label class="field__label" for="calendar-option-1">Calendar</label>
+              <select class="select" id="calendar-option-1"><option>Personal</option><option>Classes</option><option>Work</option></select>
+            </div>
+            <div class="field">
+              <span class="field__label" aria-hidden="true">View</span>
+              <fieldset class="segmented">
+                <legend class="visually-hidden">View</legend>
+                <label class="segmented__option">
+                  <input class="visually-hidden" type="radio" name="calendar-option-2" id="calendar-option-2-month" checked>
+                  Month
+                </label>
+                <label class="segmented__option">
+                  <input class="visually-hidden" type="radio" name="calendar-option-2" id="calendar-option-2-week">
+                  Week
+                </label>
+              </fieldset>
+            </div>
+            <div class="field">
+              <label class="field__label" for="calendar-option-3">Week starts on</label>
+              <select class="select" id="calendar-option-3"><option>Sunday</option><option>Monday</option></select>
+            </div>
+            <div class="field__row"><label for="calendar-option-4">Mark days with events</label> <input class="switch" id="calendar-option-4" type="checkbox" role="switch" checked></div>
+          </section>
+        </div>
+
+        <div class="properties__widget" id="settings-goals">
+          <div class="properties__intro">
+            <h2>Goal Tracker</h2>
+            <p>Follow several goals at once. Starts at 4 columns by 4 rows.</p>
+            <button class="button button--primary button--block" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add to My Dashboard</button>
+          </div>
+          <section class="properties__group">
+            <h3 class="section-title">Settings</h3>
+            <fieldset class="field">
+              <legend class="field__label">Goals to show</legend>
+              <div class="checkbox-list">
+                <label class="checkbox"><input type="checkbox" checked> Read 12 books</label>
+                <label class="checkbox"><input type="checkbox" checked> Finish React course</label>
+                <label class="checkbox"><input type="checkbox" checked> Run 100 km</label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label class="field__label" for="goals-option-2">Sort by</label>
+              <select class="select" id="goals-option-2"><option>Due date</option><option>Progress</option><option>Name</option></select>
+            </div>
+            <div class="field__row"><label for="goals-option-3">Show due dates</label> <input class="switch" id="goals-option-3" type="checkbox" role="switch" checked></div>
+          </section>
+        </div>
+
+        <div class="properties__widget" id="settings-habits">
+          <div class="properties__intro">
+            <h2>Habit Tracker</h2>
+            <p>Check off habits you repeat. Starts at 5 columns by 4 rows.</p>
+            <button class="button button--primary button--block" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add to My Dashboard</button>
+          </div>
+          <section class="properties__group">
+            <h3 class="section-title">Settings</h3>
+            <fieldset class="field">
+              <legend class="field__label">Habits to show</legend>
+              <div class="checkbox-list">
+                <label class="checkbox"><input type="checkbox" checked> Read 20 min</label>
+                <label class="checkbox"><input type="checkbox" checked> Exercise</label>
+                <label class="checkbox"><input type="checkbox" checked> Meditate</label>
+                <label class="checkbox"><input type="checkbox" checked> No phone in bed</label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label class="field__label" for="habits-option-2">Days shown</label>
+              <select class="select" id="habits-option-2"><option>Last 7 days</option><option>This week</option><option>This month</option></select>
+            </div>
+            <div class="field__row"><label for="habits-option-3">Show current streak</label> <input class="switch" id="habits-option-3" type="checkbox" role="switch" checked></div>
+          </section>
+        </div>
+
+        <div class="properties__widget" id="settings-countdown">
+          <div class="properties__intro">
+            <h2>Countdown</h2>
+            <p>Count down to an event. Starts at 4 columns by 2 rows.</p>
+            <button class="button button--primary button--block" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add to My Dashboard</button>
+          </div>
+          <section class="properties__group">
+            <h3 class="section-title">Settings</h3>
+            <div class="field">
+              <label class="field__label" for="countdown-option-1">Event date and time</label>
+              <input class="input" id="countdown-option-1" type="datetime-local" value="2025-05-12T09:00">
+            </div>
+            <fieldset class="field">
+              <legend class="field__label">Units</legend>
+              <div class="checkbox-list">
+                <label class="checkbox"><input type="checkbox" checked> Days</label>
+                <label class="checkbox"><input type="checkbox" checked> Hours</label>
+                <label class="checkbox"><input type="checkbox" checked> Minutes</label>
+                <label class="checkbox"><input type="checkbox" checked> Seconds</label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label class="field__label" for="countdown-option-3">When it ends</label>
+              <select class="select" id="countdown-option-3"><option>Show a message</option><option>Count up</option><option>Hide the widget</option></select>
+            </div>
+            <div class="field__row"><label for="countdown-option-4">Repeat every year</label> <input class="switch" id="countdown-option-4" type="checkbox" role="switch"></div>
+          </section>
+        </div>
+
+        <div class="properties__widget" id="settings-text">
+          <div class="properties__intro">
+            <h2>Text Block</h2>
+            <p>Add a note or a heading. Starts at 4 columns by 2 rows.</p>
+            <button class="button button--primary button--block" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add to My Dashboard</button>
+          </div>
+          <section class="properties__group">
+            <h3 class="section-title">Settings</h3>
+            <div class="field">
+              <label class="field__label" for="text-option-1">Text</label>
+              <textarea class="input" id="text-option-1" rows="3">Focus on finishing the proposal before starting anything new.</textarea>
+            </div>
+            <div class="field">
+              <span class="field__label" aria-hidden="true">Text size</span>
+              <fieldset class="segmented">
+                <legend class="visually-hidden">Text size</legend>
+                <label class="segmented__option">
+                  <input class="visually-hidden" type="radio" name="text-option-2" id="text-option-2-small" checked>
+                  Small
+                </label>
+                <label class="segmented__option">
+                  <input class="visually-hidden" type="radio" name="text-option-2" id="text-option-2-medium">
+                  Medium
+                </label>
+                <label class="segmented__option">
+                  <input class="visually-hidden" type="radio" name="text-option-2" id="text-option-2-large">
+                  Large
+                </label>
+              </fieldset>
+            </div>
+            <div class="field__row"><label for="text-option-3">Show title</label> <input class="switch" id="text-option-3" type="checkbox" role="switch" checked></div>
+          </section>
+        </div>
+
+        <div class="properties__widget" id="settings-image">
+          <div class="properties__intro">
+            <h2>Image</h2>
+            <p>Show a picture. Starts at 4 columns by 3 rows.</p>
+            <button class="button button--primary button--block" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add to My Dashboard</button>
+          </div>
+          <section class="properties__group">
+            <h3 class="section-title">Settings</h3>
+            <label class="dropzone"><svg class="icon" aria-hidden="true"><use href="#icon-upload"></use></svg><strong>Upload an image</strong><span class="hint">PNG or JPG, up to 5 MB</span><input class="visually-hidden" type="file" accept="image/*"></label>
+            <div class="field">
+              <label class="field__label" for="image-option-2">Or paste an image URL</label>
+              <input class="input" id="image-option-2" type="text" value="https://">
+            </div>
+            <div class="field">
+              <label class="field__label" for="image-option-3">Description for screen readers</label>
+              <input class="input" id="image-option-3" type="text" value="Hills at dusk under a low sun">
+            </div>
+            <div class="field">
+              <span class="field__label" aria-hidden="true">Fit</span>
+              <fieldset class="segmented">
+                <legend class="visually-hidden">Fit</legend>
+                <label class="segmented__option">
+                  <input class="visually-hidden" type="radio" name="image-option-4" id="image-option-4-fill" checked>
+                  Fill
+                </label>
+                <label class="segmented__option">
+                  <input class="visually-hidden" type="radio" name="image-option-4" id="image-option-4-fit">
+                  Fit
+                </label>
+              </fieldset>
+            </div>
+            <div class="field__row"><label for="image-option-5">Show caption</label> <input class="switch" id="image-option-5" type="checkbox" role="switch" checked></div>
+          </section>
+        </div>
+
+        <div class="properties__widget" id="settings-clock">
+          <div class="properties__intro">
+            <h2>Clock</h2>
+            <p>Show the current time. Starts at 4 columns by 2 rows.</p>
+            <button class="button button--primary button--block" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add to My Dashboard</button>
+          </div>
+          <section class="properties__group">
+            <h3 class="section-title">Settings</h3>
+            <div class="field">
+              <span class="field__label" aria-hidden="true">Style</span>
+              <fieldset class="segmented">
+                <legend class="visually-hidden">Style</legend>
+                <label class="segmented__option">
+                  <input class="visually-hidden" type="radio" name="clock-option-1" id="clock-option-1-analog" checked>
+                  Analog
+                </label>
+                <label class="segmented__option">
+                  <input class="visually-hidden" type="radio" name="clock-option-1" id="clock-option-1-digital">
+                  Digital
+                </label>
+              </fieldset>
+            </div>
+            <div class="field">
+              <label class="field__label" for="clock-option-2">Time zone</label>
+              <select class="select" id="clock-option-2"><option>Pacific Time</option><option>Eastern Time</option><option>London</option><option>Tokyo</option></select>
+            </div>
+            <div class="field__row"><label for="clock-option-3">24-hour time</label> <input class="switch" id="clock-option-3" type="checkbox" role="switch"></div>
+            <div class="field__row"><label for="clock-option-4">Show seconds</label> <input class="switch" id="clock-option-4" type="checkbox" role="switch" checked></div>
+            <div class="field__row"><label for="clock-option-5">Show date</label> <input class="switch" id="clock-option-5" type="checkbox" role="switch" checked></div>
+          </section>
+        </div>
+
+        <div class="properties__widget" id="settings-weather">
+          <div class="properties__intro">
+            <h2>Weather</h2>
+            <p>Show conditions and a short forecast. Starts at 4 columns by 3 rows.</p>
+            <button class="button button--primary button--block" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add to My Dashboard</button>
+          </div>
+          <section class="properties__group">
+            <h3 class="section-title">Settings</h3>
+            <div class="field">
+              <label class="field__label" for="weather-option-1">Location</label>
+              <input class="input" id="weather-option-1" type="text" value="San Francisco">
+            </div>
+            <div class="field">
+              <span class="field__label" aria-hidden="true">Units</span>
+              <fieldset class="segmented">
+                <legend class="visually-hidden">Units</legend>
+                <label class="segmented__option">
+                  <input class="visually-hidden" type="radio" name="weather-option-2" id="weather-option-2-celsius" checked>
+                  Celsius
+                </label>
+                <label class="segmented__option">
+                  <input class="visually-hidden" type="radio" name="weather-option-2" id="weather-option-2-fahrenheit">
+                  Fahrenheit
+                </label>
+              </fieldset>
+            </div>
+            <div class="field">
+              <label class="field__label" for="weather-option-3">Forecast days</label>
+              <input class="input" id="weather-option-3" type="number" value="4" min="1">
+            </div>
+            <div class="field__row"><label for="weather-option-4">Show high and low</label> <input class="switch" id="weather-option-4" type="checkbox" role="switch" checked></div>
+          </section>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Menus: opened by buttons with popovertarget="id". Dialogs: opened by
+         buttons with command="show-modal" commandfor="id". -->
+
+    <dialog class="dialog" id="custom-widget" aria-labelledby="custom-widget-title" closedby="any">
+      <header class="dialog__header">
+        <h2 id="custom-widget-title">Create custom widget</h2>
+        <button class="icon-button" type="button" aria-label="Close" title="Close" command="close" commandfor="custom-widget"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </header>
+      <form method="dialog">
+        <div class="dialog__body">
+          <div class="field">
+            <label class="field__label" for="custom-name">Name</label>
+            <input class="input" id="custom-name" type="text" placeholder="e.g. Reading streak" required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="custom-description">Description</label>
+            <input class="input" id="custom-description" type="text" placeholder="Optional">
+          </div>
+          <div class="field">
+            <span class="field__label" aria-hidden="true">Icon</span>
+            <fieldset class="segmented">
+              <legend class="visually-hidden">Icon</legend>
+              <label class="segmented__option" title="Stats">
+                <input class="visually-hidden" type="radio" name="custom-icon" id="custom-icon-stats" checked>
+                <svg class="icon" aria-hidden="true"><use href="#icon-stats"></use></svg><span class="visually-hidden">Stats</span>
+              </label>
+              <label class="segmented__option" title="Chart">
+                <input class="visually-hidden" type="radio" name="custom-icon" id="custom-icon-chart">
+                <svg class="icon" aria-hidden="true"><use href="#icon-chart"></use></svg><span class="visually-hidden">Chart</span>
+              </label>
+              <label class="segmented__option" title="Target">
+                <input class="visually-hidden" type="radio" name="custom-icon" id="custom-icon-target">
+                <svg class="icon" aria-hidden="true"><use href="#icon-target"></use></svg><span class="visually-hidden">Target</span>
+              </label>
+              <label class="segmented__option" title="Flame">
+                <input class="visually-hidden" type="radio" name="custom-icon" id="custom-icon-flame">
+                <svg class="icon" aria-hidden="true"><use href="#icon-flame"></use></svg><span class="visually-hidden">Flame</span>
+              </label>
+              <label class="segmented__option" title="Clock">
+                <input class="visually-hidden" type="radio" name="custom-icon" id="custom-icon-clock">
+                <svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg><span class="visually-hidden">Clock</span>
+              </label>
+              <label class="segmented__option" title="Image">
+                <input class="visually-hidden" type="radio" name="custom-icon" id="custom-icon-image">
+                <svg class="icon" aria-hidden="true"><use href="#icon-image"></use></svg><span class="visually-hidden">Image</span>
+              </label>
+            </fieldset>
+          </div>
+          <div class="field__pair">
+            <div class="field">
+              <label class="field__label" for="custom-base">Display as</label>
+              <select class="select" id="custom-base"><option>Number</option><option>List</option><option>Table</option><option>Bar chart</option><option>Line chart</option><option>Text</option></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="custom-source">Data source</label>
+              <select class="select" id="custom-source"><option>Focus sessions</option><option>Tasks</option><option>Habits</option><option>Imported file</option></select>
+            </div>
+          </div>
+          <div class="field__pair">
+            <div class="field">
+              <label class="field__label" for="custom-width">Width (columns)</label>
+              <input class="input" id="custom-width" type="number" value="4" min="1" max="12">
+            </div>
+            <div class="field">
+              <label class="field__label" for="custom-height">Height (rows)</label>
+              <input class="input" id="custom-height" type="number" value="2" min="1" max="12">
+            </div>
+          </div>
+        </div>
+        <footer class="dialog__footer">
+          <button class="button" type="button" command="close" commandfor="custom-widget">Cancel</button>
+          <button class="button button--primary" type="submit">Create Widget</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- Icons and thumbnails, drawn above with <use href="#id"> -->
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="icon-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+      <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+      <symbol id="icon-widgets" viewBox="0 0 24 24"><rect x="14" y="3" width="7" height="7" rx="1"/><path d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3"/></symbol>
+      <symbol id="icon-template" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="1"/><rect x="3" y="14" width="9" height="7" rx="1"/><rect x="16" y="14" width="5" height="7" rx="1"/></symbol>
+      <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="icon-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+      <symbol id="icon-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="icon-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="icon-weather" viewBox="0 0 24 24"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+      <symbol id="icon-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+      <symbol id="icon-rain" viewBox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></symbol>
+      <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+      <symbol id="icon-stats" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 17v-3"/><path d="M12 17V9"/><path d="M16 17v-6"/></symbol>
+      <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></symbol>
+      <symbol id="icon-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+      <symbol id="icon-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+      <symbol id="icon-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+    </svg>
+  </body>
+</html>

@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;display=swap">
     <link rel="stylesheet" href="./src/styles/globals.css">
+    <link rel="stylesheet" href="./src/styles/components.css">
     <link rel="stylesheet" href="./src/styles/pages.css">
   </head>
   <body>
@@ -25,6 +26,14 @@
             <svg class="icon" aria-hidden="true"><use href="#icon-dashboard"></use></svg>
             Dashboard
           </a>
+          <a class="nav__link" href="dashboards.html">
+            <svg class="icon" aria-hidden="true"><use href="#icon-grid"></use></svg>
+            All Dashboards
+          </a>
+          <a class="nav__link" href="widgets.html">
+            <svg class="icon" aria-hidden="true"><use href="#icon-widgets"></use></svg>
+            Widgets
+          </a>
           <a class="nav__link" href="templates.html" aria-current="page">
             <svg class="icon" aria-hidden="true"><use href="#icon-template"></use></svg>
             Templates
@@ -35,9 +44,9 @@
           </a>
         </nav>
       </aside>
-
       <header class="topbar">
         <h1 class="topbar__title">Templates</h1>
+        <button class="button" type="button" command="show-modal" commandfor="save-template"><svg class="icon" aria-hidden="true"><use href="#icon-bookmark"></use></svg> Save Current Dashboard</button>
       </header>
 
       <main class="main">
@@ -46,8 +55,7 @@
             <h2>Start from a template</h2>
             <p>Pick a layout, then change anything you like in the editor.</p>
           </div>
-
-          <fieldset class="segmented filters">
+          <fieldset class="segmented segmented--wrap filters">
             <legend class="visually-hidden">Filter by category</legend>
             <label class="segmented__option">
               <input class="visually-hidden" type="radio" name="category" id="category-all" checked>
@@ -62,104 +70,162 @@
               Work
             </label>
             <label class="segmented__option">
-              <input class="visually-hidden" type="radio" name="category" id="category-finance">
-              Finance
-            </label>
-            <label class="segmented__option">
               <input class="visually-hidden" type="radio" name="category" id="category-education">
               Education
             </label>
+            <label class="segmented__option">
+              <input class="visually-hidden" type="radio" name="category" id="category-personal">
+              Personal
+            </label>
+            <label class="segmented__option">
+              <input class="visually-hidden" type="radio" name="category" id="category-custom">
+              My Templates
+            </label>
           </fieldset>
-
-          <div class="templates">
-            <article class="template" data-category="productivity" style="--tone: var(--accent)">
-              <svg class="template__preview" viewBox="0 0 320 180" aria-hidden="true">
-                <rect class="block" x="16" y="16" width="90" height="36" rx="6"/><rect class="ink" x="25" y="25" width="31.499999999999996" height="4" rx="2"/><rect class="tone" x="25" y="35" width="45.0" height="8" rx="2"/>
-                <rect class="block" x="115" y="16" width="90" height="36" rx="6"/><rect class="ink" x="124" y="25" width="31.499999999999996" height="4" rx="2"/><rect class="tone" x="124" y="35" width="45.0" height="8" rx="2"/>
-                <rect class="block" x="214" y="16" width="90" height="36" rx="6"/><rect class="ink" x="223" y="25" width="31.499999999999996" height="4" rx="2"/><rect class="tone" x="223" y="35" width="45.0" height="8" rx="2"/>
-                <rect class="block" x="16" y="61" width="172" height="103" rx="6"/><rect class="tone" x="30.3" y="113.5" width="13.0" height="41.5" rx="2"/><rect class="tone" x="52.1" y="96.9" width="13.0" height="58.1" rx="2"/><rect class="tone" x="73.8" y="117.7" width="13.0" height="37.4" rx="2"/><rect class="tone" x="95.5" y="80.3" width="13.0" height="74.7" rx="2"/><rect class="tone" x="117.2" y="101.0" width="13.0" height="54.0" rx="2"/><rect class="tone" x="138.9" y="130.1" width="13.0" height="24.9" rx="2"/><rect class="tone" x="160.6" y="121.8" width="13.0" height="33.2" rx="2"/>
-                <rect class="block" x="197" y="61" width="107" height="103" rx="6"/><circle class="tone" cx="210" cy="78.4" r="3"/><rect class="ink" x="219" y="76.4" width="65.7" height="4" rx="2"/><circle class="tone" cx="210" cy="101.1" r="3"/><rect class="ink" x="219" y="99.1" width="47.5" height="4" rx="2"/><circle class="tone" cx="210" cy="123.9" r="3"/><rect class="ink" x="219" y="121.9" width="58.4" height="4" rx="2"/><circle class="tone" cx="210" cy="146.6" r="3"/><rect class="ink" x="219" y="144.6" width="40.2" height="4" rx="2"/>
-              </svg>
-              <div class="template__body">
-                <p class="template__category">Productivity</p>
-                <h3 class="template__name">Productivity Dashboard</h3>
-                <p class="template__description">Focus time, tasks and your calendar in one daily view.</p>
-                <button class="button button--block" type="button" aria-label="Use Productivity Dashboard template">Use Template</button>
+          <div class="cards">
+            <article class="card" data-category="education">
+              <svg class="thumb" style="--tone: var(--blue)" viewBox="0 0 320 180" aria-hidden="true"><use href="#thumb-student"></use></svg>
+              <div class="card__body">
+                <p class="card__meta">Education</p>
+                <div class="card__title"><h3>Student Dashboard</h3></div>
+                <p class="card__description">Classes, assignments and study hours for the semester.</p>
+                <div class="card__actions">
+                  <button class="button button--small" type="button" command="show-modal" commandfor="preview-student" aria-label="Preview Student Dashboard">Preview</button>
+                  <button class="button button--small" type="button" command="show-modal" commandfor="use-template" aria-label="Use Student Dashboard">Use Template</button>
+                </div>
               </div>
             </article>
 
-            <article class="template" data-category="finance" style="--tone: var(--green)">
-              <svg class="template__preview" viewBox="0 0 320 180" aria-hidden="true">
-                <rect class="block" x="16" y="16" width="188" height="84" rx="6"/><polyline class="stroke" points="26,77 54,68 82,71 110,55 138,58 166,42 194,32"/>
-                <rect class="block" x="213" y="16" width="91" height="84" rx="6"/><circle class="track" cx="258.5" cy="58.0" r="28.0"/><circle class="ring" cx="258.5" cy="58.0" r="28.0" stroke-dasharray="113 176" transform="rotate(-90 258.5 58.0)"/>
-                <rect class="block" x="16" y="109" width="90" height="55" rx="6"/><rect class="ink" x="25" y="118" width="31.499999999999996" height="4" rx="2"/><rect class="tone" x="25" y="128" width="45.0" height="8" rx="2"/>
-                <rect class="block" x="115" y="109" width="189" height="55" rx="6"/><circle class="tone" cx="128" cy="122.2" r="3"/><rect class="ink" x="137" y="120.2" width="139.5" height="4" rx="2"/><circle class="tone" cx="128" cy="136.5" r="3"/><rect class="ink" x="137" y="134.5" width="100.8" height="4" rx="2"/><circle class="tone" cx="128" cy="150.8" r="3"/><rect class="ink" x="137" y="148.8" width="124.0" height="4" rx="2"/>
-              </svg>
-              <div class="template__body">
-                <p class="template__category">Finance</p>
-                <h3 class="template__name">Personal Finance</h3>
-                <p class="template__description">Balances, monthly spending and progress on savings goals.</p>
-                <button class="button button--block" type="button" aria-label="Use Personal Finance template">Use Template</button>
+            <article class="card" data-category="productivity">
+              <svg class="thumb" style="--tone: var(--accent)" viewBox="0 0 320 180" aria-hidden="true"><use href="#thumb-productivity"></use></svg>
+              <div class="card__body">
+                <p class="card__meta">Productivity</p>
+                <div class="card__title"><h3>Productivity Dashboard</h3></div>
+                <p class="card__description">Focus time, tasks and your week in one daily view.</p>
+                <div class="card__actions">
+                  <button class="button button--small" type="button" command="show-modal" commandfor="preview-productivity" aria-label="Preview Productivity Dashboard">Preview</button>
+                  <button class="button button--small" type="button" command="show-modal" commandfor="use-template" aria-label="Use Productivity Dashboard">Use Template</button>
+                </div>
               </div>
             </article>
 
-            <article class="template" data-category="education" style="--tone: var(--blue)">
-              <svg class="template__preview" viewBox="0 0 320 180" aria-hidden="true">
-                <rect class="block" x="16" y="16" width="130" height="92" rx="6"/><rect class="ink" x="26.0" y="26.0" width="7" height="7" rx="2"/><rect class="ink" x="41.7" y="26.0" width="7" height="7" rx="2"/><rect class="ink" x="57.4" y="26.0" width="7" height="7" rx="2"/><rect class="ink" x="73.1" y="26.0" width="7" height="7" rx="2"/><rect class="ink" x="88.9" y="26.0" width="7" height="7" rx="2"/><rect class="ink" x="104.6" y="26.0" width="7" height="7" rx="2"/><rect class="ink" x="120.3" y="26.0" width="7" height="7" rx="2"/><rect class="ink" x="26.0" y="44.5" width="7" height="7" rx="2"/><rect class="ink" x="41.7" y="44.5" width="7" height="7" rx="2"/><rect class="ink" x="57.4" y="44.5" width="7" height="7" rx="2"/><rect class="ink" x="73.1" y="44.5" width="7" height="7" rx="2"/><rect class="ink" x="88.9" y="44.5" width="7" height="7" rx="2"/><rect class="ink" x="104.6" y="44.5" width="7" height="7" rx="2"/><rect class="ink" x="120.3" y="44.5" width="7" height="7" rx="2"/><rect class="ink" x="26.0" y="63.0" width="7" height="7" rx="2"/><rect class="ink" x="41.7" y="63.0" width="7" height="7" rx="2"/><rect class="ink" x="57.4" y="63.0" width="7" height="7" rx="2"/><rect class="tone" x="73.1" y="63.0" width="7" height="7" rx="2"/><rect class="ink" x="88.9" y="63.0" width="7" height="7" rx="2"/><rect class="ink" x="104.6" y="63.0" width="7" height="7" rx="2"/><rect class="ink" x="120.3" y="63.0" width="7" height="7" rx="2"/><rect class="ink" x="26.0" y="81.5" width="7" height="7" rx="2"/><rect class="ink" x="41.7" y="81.5" width="7" height="7" rx="2"/><rect class="ink" x="57.4" y="81.5" width="7" height="7" rx="2"/><rect class="ink" x="73.1" y="81.5" width="7" height="7" rx="2"/><rect class="ink" x="88.9" y="81.5" width="7" height="7" rx="2"/><rect class="ink" x="104.6" y="81.5" width="7" height="7" rx="2"/><rect class="ink" x="120.3" y="81.5" width="7" height="7" rx="2"/>
-                <rect class="block" x="155" y="16" width="149" height="92" rx="6"/><circle class="tone" cx="168" cy="30.0" r="3"/><rect class="ink" x="177" y="28.0" width="103.5" height="4" rx="2"/><circle class="tone" cx="168" cy="46.0" r="3"/><rect class="ink" x="177" y="44.0" width="74.8" height="4" rx="2"/><circle class="tone" cx="168" cy="62.0" r="3"/><rect class="ink" x="177" y="60.0" width="92.0" height="4" rx="2"/><circle class="tone" cx="168" cy="78.0" r="3"/><rect class="ink" x="177" y="76.0" width="63.3" height="4" rx="2"/><circle class="tone" cx="168" cy="94.0" r="3"/><rect class="ink" x="177" y="92.0" width="86.2" height="4" rx="2"/>
-                <rect class="block" x="16" y="117" width="190" height="47" rx="6"/><rect class="tone" x="32.8" y="144.2" width="20.4" height="10.8" rx="2"/><rect class="tone" x="66.8" y="133.4" width="20.4" height="21.6" rx="2"/><rect class="tone" x="100.8" y="138.8" width="20.4" height="16.2" rx="2"/><rect class="tone" x="134.8" y="128" width="20.4" height="27" rx="2"/><rect class="tone" x="168.8" y="141.5" width="20.4" height="13.5" rx="2"/>
-                <rect class="block" x="215" y="117" width="89" height="47" rx="6"/><rect class="ink" x="224" y="126" width="31.15" height="4" rx="2"/><rect class="tone" x="224" y="136" width="44.5" height="8" rx="2"/>
-              </svg>
-              <div class="template__body">
-                <p class="template__category">Education</p>
-                <h3 class="template__name">Student Dashboard</h3>
-                <p class="template__description">Classes, assignments and study hours for the semester.</p>
-                <button class="button button--block" type="button" aria-label="Use Student Dashboard template">Use Template</button>
+            <article class="card" data-category="productivity">
+              <svg class="thumb" style="--tone: var(--accent)" viewBox="0 0 320 180" aria-hidden="true"><use href="#thumb-minimal"></use></svg>
+              <div class="card__body">
+                <p class="card__meta">Productivity</p>
+                <div class="card__title"><h3>Minimal Dashboard</h3></div>
+                <p class="card__description">One headline number, one short list. Nothing else.</p>
+                <div class="card__actions">
+                  <button class="button button--small" type="button" command="show-modal" commandfor="preview-minimal" aria-label="Preview Minimal Dashboard">Preview</button>
+                  <button class="button button--small" type="button" command="show-modal" commandfor="use-template" aria-label="Use Minimal Dashboard">Use Template</button>
+                </div>
               </div>
             </article>
 
-            <article class="template" data-category="work" style="--tone: var(--pink)">
-              <svg class="template__preview" viewBox="0 0 320 180" aria-hidden="true">
-                <rect class="block" x="16" y="16" width="90" height="148" rx="6"/><rect class="tone" x="25" y="25" width="40.5" height="4" rx="2"/><rect x="23" y="36" width="76" height="19" rx="4" fill="#30364f"/><rect x="23" y="60" width="76" height="19" rx="4" fill="#30364f"/><rect x="23" y="84" width="76" height="19" rx="4" fill="#30364f"/><rect x="23" y="108" width="76" height="19" rx="4" fill="#30364f"/><rect x="23" y="132" width="76" height="19" rx="4" fill="#30364f"/>
-                <rect class="block" x="115" y="16" width="90" height="148" rx="6"/><rect class="tone" x="124" y="25" width="40.5" height="4" rx="2"/><rect x="122" y="36" width="76" height="19" rx="4" fill="#30364f"/><rect x="122" y="60" width="76" height="19" rx="4" fill="#30364f"/><rect x="122" y="84" width="76" height="19" rx="4" fill="#30364f"/>
-                <rect class="block" x="214" y="16" width="90" height="148" rx="6"/><rect class="tone" x="223" y="25" width="40.5" height="4" rx="2"/><rect x="221" y="36" width="76" height="19" rx="4" fill="#30364f"/><rect x="221" y="60" width="76" height="19" rx="4" fill="#30364f"/><rect x="221" y="84" width="76" height="19" rx="4" fill="#30364f"/><rect x="221" y="108" width="76" height="19" rx="4" fill="#30364f"/>
-              </svg>
-              <div class="template__body">
-                <p class="template__category">Work</p>
-                <h3 class="template__name">Project Management</h3>
-                <p class="template__description">Track work by stage, upcoming deadlines and team load.</p>
-                <button class="button button--block" type="button" aria-label="Use Project Management template">Use Template</button>
+            <article class="card" data-category="personal">
+              <svg class="thumb" style="--tone: var(--green)" viewBox="0 0 320 180" aria-hidden="true"><use href="#thumb-habits"></use></svg>
+              <div class="card__body">
+                <p class="card__meta">Personal</p>
+                <div class="card__title"><h3>Habit Tracking Dashboard</h3></div>
+                <p class="card__description">A month of habits with streaks and a long-term trend.</p>
+                <div class="card__actions">
+                  <button class="button button--small" type="button" command="show-modal" commandfor="preview-habits" aria-label="Preview Habit Tracking Dashboard">Preview</button>
+                  <button class="button button--small" type="button" command="show-modal" commandfor="use-template" aria-label="Use Habit Tracking Dashboard">Use Template</button>
+                </div>
               </div>
             </article>
 
-            <article class="template" data-category="work" style="--tone: var(--orange)">
-              <svg class="template__preview" viewBox="0 0 320 180" aria-hidden="true">
-                <rect class="block" x="16" y="16" width="65" height="36" rx="6"/><rect class="ink" x="25" y="25" width="22.75" height="4" rx="2"/><rect class="tone" x="25" y="35" width="32.5" height="8" rx="2"/>
-                <rect class="block" x="90" y="16" width="65" height="36" rx="6"/><rect class="ink" x="99" y="25" width="22.75" height="4" rx="2"/><rect class="tone" x="99" y="35" width="32.5" height="8" rx="2"/>
-                <rect class="block" x="165" y="16" width="65" height="36" rx="6"/><rect class="ink" x="174" y="25" width="22.75" height="4" rx="2"/><rect class="tone" x="174" y="35" width="32.5" height="8" rx="2"/>
-                <rect class="block" x="239" y="16" width="65" height="36" rx="6"/><rect class="ink" x="248" y="25" width="22.75" height="4" rx="2"/><rect class="tone" x="248" y="35" width="32.5" height="8" rx="2"/>
-                <rect class="block" x="16" y="61" width="288" height="60" rx="6"/><polyline class="stroke" points="26,99 64,91 103,95 141,83 179,89 217,79 256,83 294,73"/>
-                <rect class="block" x="16" y="130" width="140" height="34" rx="6"/><rect class="tone" x="30.8" y="148.0" width="14.4" height="7.0" rx="2"/><rect class="tone" x="54.8" y="143.8" width="14.4" height="11.2" rx="2"/><rect class="tone" x="78.8" y="146.6" width="14.4" height="8.4" rx="2"/><rect class="tone" x="102.8" y="141" width="14.4" height="14" rx="2"/><rect class="tone" x="126.8" y="145.2" width="14.4" height="9.8" rx="2"/>
-                <rect class="block" x="165" y="130" width="139" height="34" rx="6"/><circle class="tone" cx="178" cy="141.5" r="3"/><rect class="ink" x="187" y="139.5" width="94.5" height="4" rx="2"/><circle class="tone" cx="178" cy="152.5" r="3"/><rect class="ink" x="187" y="150.5" width="68.2" height="4" rx="2"/>
-              </svg>
-              <div class="template__body">
-                <p class="template__category">Work</p>
-                <h3 class="template__name">Analytics Dashboard</h3>
-                <p class="template__description">Traffic, conversion and trends for a product or site.</p>
-                <button class="button button--block" type="button" aria-label="Use Analytics Dashboard template">Use Template</button>
+            <article class="card" data-category="personal">
+              <svg class="thumb" style="--tone: var(--orange)" viewBox="0 0 320 180" aria-hidden="true"><use href="#thumb-goals"></use></svg>
+              <div class="card__body">
+                <p class="card__meta">Personal</p>
+                <div class="card__title"><h3>Goal Tracking Dashboard</h3></div>
+                <p class="card__description">See how close you are to each goal, and what is next.</p>
+                <div class="card__actions">
+                  <button class="button button--small" type="button" command="show-modal" commandfor="preview-goals" aria-label="Preview Goal Tracking Dashboard">Preview</button>
+                  <button class="button button--small" type="button" command="show-modal" commandfor="use-template" aria-label="Use Goal Tracking Dashboard">Use Template</button>
+                </div>
               </div>
             </article>
 
-            <article class="template" data-category="productivity" style="--tone: var(--accent)">
-              <svg class="template__preview" viewBox="0 0 320 180" aria-hidden="true">
-                <rect class="block" x="56" y="30" width="208" height="56" rx="6"/><rect class="ink" x="72" y="44" width="60" height="5" rx="2"/><rect class="tone" x="72" y="57" width="110" height="14" rx="2"/>
-                <rect class="block" x="56" y="95" width="208" height="55" rx="6"/><circle class="tone" cx="69" cy="108.2" r="3"/><rect class="ink" x="78" y="106.2" width="156.6" height="4" rx="2"/><circle class="tone" cx="69" cy="122.5" r="3"/><rect class="ink" x="78" y="120.5" width="113.1" height="4" rx="2"/><circle class="tone" cx="69" cy="136.8" r="3"/><rect class="ink" x="78" y="134.8" width="139.2" height="4" rx="2"/>
-              </svg>
-              <div class="template__body">
-                <p class="template__category">Productivity</p>
-                <h3 class="template__name">Minimal Dashboard</h3>
-                <p class="template__description">One headline number, one short list. Nothing else.</p>
-                <button class="button button--block" type="button" aria-label="Use Minimal Dashboard template">Use Template</button>
+            <article class="card" data-category="work">
+              <svg class="thumb" style="--tone: var(--blue)" viewBox="0 0 320 180" aria-hidden="true"><use href="#thumb-developer"></use></svg>
+              <div class="card__body">
+                <p class="card__meta">Work</p>
+                <div class="card__title"><h3>Developer Dashboard</h3></div>
+                <p class="card__description">Coding time, open issues and build health.</p>
+                <div class="card__actions">
+                  <button class="button button--small" type="button" command="show-modal" commandfor="preview-developer" aria-label="Preview Developer Dashboard">Preview</button>
+                  <button class="button button--small" type="button" command="show-modal" commandfor="use-template" aria-label="Use Developer Dashboard">Use Template</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-category="productivity">
+              <svg class="thumb" style="--tone: var(--pink)" viewBox="0 0 320 180" aria-hidden="true"><use href="#thumb-weekly"></use></svg>
+              <div class="card__body">
+                <p class="card__meta">Productivity</p>
+                <div class="card__title"><h3>Weekly Planning Dashboard</h3></div>
+                <p class="card__description">Lay out Monday to Friday, then track what is left.</p>
+                <div class="card__actions">
+                  <button class="button button--small" type="button" command="show-modal" commandfor="preview-weekly" aria-label="Preview Weekly Planning Dashboard">Preview</button>
+                  <button class="button button--small" type="button" command="show-modal" commandfor="use-template" aria-label="Use Weekly Planning Dashboard">Use Template</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-category="personal">
+              <svg class="thumb" style="--tone: var(--green)" viewBox="0 0 320 180" aria-hidden="true"><use href="#thumb-finance"></use></svg>
+              <div class="card__body">
+                <p class="card__meta">Personal</p>
+                <div class="card__title"><h3>Personal Finance</h3></div>
+                <p class="card__description">Balances, monthly spending and savings goals.</p>
+                <div class="card__actions">
+                  <button class="button button--small" type="button" command="show-modal" commandfor="preview-finance" aria-label="Preview Personal Finance">Preview</button>
+                  <button class="button button--small" type="button" command="show-modal" commandfor="use-template" aria-label="Use Personal Finance">Use Template</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-category="work">
+              <svg class="thumb" style="--tone: var(--pink)" viewBox="0 0 320 180" aria-hidden="true"><use href="#thumb-projects"></use></svg>
+              <div class="card__body">
+                <p class="card__meta">Work</p>
+                <div class="card__title"><h3>Project Management</h3></div>
+                <p class="card__description">Track work by stage, with upcoming deadlines.</p>
+                <div class="card__actions">
+                  <button class="button button--small" type="button" command="show-modal" commandfor="preview-projects" aria-label="Preview Project Management">Preview</button>
+                  <button class="button button--small" type="button" command="show-modal" commandfor="use-template" aria-label="Use Project Management">Use Template</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-category="work">
+              <svg class="thumb" style="--tone: var(--orange)" viewBox="0 0 320 180" aria-hidden="true"><use href="#thumb-analytics"></use></svg>
+              <div class="card__body">
+                <p class="card__meta">Work</p>
+                <div class="card__title"><h3>Analytics Dashboard</h3></div>
+                <p class="card__description">Traffic, conversion and trends for a product or site.</p>
+                <div class="card__actions">
+                  <button class="button button--small" type="button" command="show-modal" commandfor="preview-analytics" aria-label="Preview Analytics Dashboard">Preview</button>
+                  <button class="button button--small" type="button" command="show-modal" commandfor="use-template" aria-label="Use Analytics Dashboard">Use Template</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-category="custom">
+              <svg class="thumb" style="--tone: var(--accent)" viewBox="0 0 320 180" aria-hidden="true"><use href="#thumb-weekly"></use></svg>
+              <div class="card__body">
+                <p class="card__meta">My templates</p>
+                <div class="card__title">
+                  <h3>Exam Week</h3>
+                  <button class="icon-button" type="button" aria-label="Exam Week actions" title="Exam Week actions" popovertarget="template-menu"><svg class="icon" aria-hidden="true"><use href="#icon-more"></use></svg></button>
+                </div>
+                <p class="card__description">Saved from Spring Semester on Apr 22.</p>
+                <div class="card__actions">
+                  <button class="button button--small" type="button">Edit</button>
+                  <button class="button button--small" type="button" command="show-modal" commandfor="use-template" aria-label="Use Exam Week">Use Template</button>
+                </div>
               </div>
             </article>
           </div>
@@ -167,11 +233,400 @@
       </main>
     </div>
 
-    <!-- Icon definitions, referenced above with <use href="#icon-name"> -->
+    <!-- Menus: opened by buttons with popovertarget="id". Dialogs: opened by
+         buttons with command="show-modal" commandfor="id". -->
+
+    <div class="menu" id="template-menu" popover>
+      <button class="menu__item" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-pencil"></use></svg> Rename</button>
+      <button class="menu__item" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-duplicate"></use></svg> Duplicate</button>
+      <button class="menu__item" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg> Export</button>
+      <div class="menu__separator"></div>
+      <button class="menu__item menu__item--danger" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-trash"></use></svg> Delete</button>
+    </div>
+
+    <dialog class="dialog" id="use-template" aria-labelledby="use-template-title" closedby="any">
+      <header class="dialog__header">
+        <h2 id="use-template-title">Use this template</h2>
+        <button class="icon-button" type="button" aria-label="Close" title="Close" command="close" commandfor="use-template"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </header>
+      <form method="dialog">
+        <div class="dialog__body">
+          <div class="field">
+            <label class="field__label" for="use-name">Dashboard name</label>
+            <input class="input" id="use-name" type="text" placeholder="Name your dashboard" required>
+          </div>
+          <div class="options">
+            <label class="option"><input type="radio" name="use-as" checked><span><strong>Create a new dashboard</strong> <span class="hint">Opens in the editor, ready to customize.</span></span></label>
+            <label class="option"><input type="radio" name="use-as"><span><strong>Replace My Dashboard</strong> <span class="hint">Your current layout is saved to version history first.</span></span></label>
+          </div>
+          <label class="checkbox"><input type="checkbox" checked> Fill widgets with sample data</label>
+        </div>
+        <footer class="dialog__footer">
+          <button class="button" type="button" command="close" commandfor="use-template">Cancel</button>
+          <button class="button button--primary" type="submit">Use Template</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog class="dialog" id="save-template" aria-labelledby="save-template-title" closedby="any">
+      <header class="dialog__header">
+        <h2 id="save-template-title">Save as template</h2>
+        <button class="icon-button" type="button" aria-label="Close" title="Close" command="close" commandfor="save-template"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </header>
+      <form method="dialog">
+        <div class="dialog__body">
+          <div class="field">
+            <label class="field__label" for="template-name">Template name</label>
+            <input class="input" id="template-name" type="text" value="My Dashboard template" required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="template-description">Description</label>
+            <input class="input" id="template-description" type="text" placeholder="Optional">
+          </div>
+          <div class="field">
+            <label class="field__label" for="template-category">Category</label>
+            <select class="select" id="template-category"><option>Productivity</option><option>Education</option><option>Work</option><option>Personal</option></select>
+          </div>
+          <label class="checkbox"><input type="checkbox"> Include widget data, not just the layout</label>
+        </div>
+        <footer class="dialog__footer">
+          <button class="button" type="button" command="close" commandfor="save-template">Cancel</button>
+          <button class="button button--primary" type="submit">Save Template</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog class="dialog dialog--wide" id="preview-student" aria-labelledby="preview-student-title" closedby="any">
+      <header class="dialog__header">
+        <h2 id="preview-student-title">Student Dashboard</h2>
+        <button class="icon-button" type="button" aria-label="Close" title="Close" command="close" commandfor="preview-student"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </header>
+      <div class="dialog__body">
+        <div class="template-preview">
+          <svg class="thumb" style="--tone: var(--blue)" viewBox="0 0 320 180" aria-hidden="true"><use href="#thumb-student"></use></svg>
+          <div>
+            <p>Classes, assignments and study hours for the semester.</p>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg> Class calendar</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-list"></use></svg> Assignments</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-bar"></use></svg> Study hours</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-timer"></use></svg> Next exam countdown</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <footer class="dialog__footer">
+        <a class="button" href="index.html">Customize First</a>
+        <button class="button button--primary" type="button" command="show-modal" commandfor="use-template">Use Template</button>
+      </footer>
+    </dialog>
+
+    <dialog class="dialog dialog--wide" id="preview-productivity" aria-labelledby="preview-productivity-title" closedby="any">
+      <header class="dialog__header">
+        <h2 id="preview-productivity-title">Productivity Dashboard</h2>
+        <button class="icon-button" type="button" aria-label="Close" title="Close" command="close" commandfor="preview-productivity"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </header>
+      <div class="dialog__body">
+        <div class="template-preview">
+          <svg class="thumb" style="--tone: var(--accent)" viewBox="0 0 320 180" aria-hidden="true"><use href="#thumb-productivity"></use></svg>
+          <div>
+            <p>Focus time, tasks and your week in one daily view.</p>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-stats"></use></svg> 3 stats cards</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-bar"></use></svg> Weekly activity</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-list"></use></svg> Upcoming tasks</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <footer class="dialog__footer">
+        <a class="button" href="index.html">Customize First</a>
+        <button class="button button--primary" type="button" command="show-modal" commandfor="use-template">Use Template</button>
+      </footer>
+    </dialog>
+
+    <dialog class="dialog dialog--wide" id="preview-minimal" aria-labelledby="preview-minimal-title" closedby="any">
+      <header class="dialog__header">
+        <h2 id="preview-minimal-title">Minimal Dashboard</h2>
+        <button class="icon-button" type="button" aria-label="Close" title="Close" command="close" commandfor="preview-minimal"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </header>
+      <div class="dialog__body">
+        <div class="template-preview">
+          <svg class="thumb" style="--tone: var(--accent)" viewBox="0 0 320 180" aria-hidden="true"><use href="#thumb-minimal"></use></svg>
+          <div>
+            <p>One headline number, one short list. Nothing else.</p>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-stats"></use></svg> Focus time</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-list"></use></svg> Today's tasks</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <footer class="dialog__footer">
+        <a class="button" href="index.html">Customize First</a>
+        <button class="button button--primary" type="button" command="show-modal" commandfor="use-template">Use Template</button>
+      </footer>
+    </dialog>
+
+    <dialog class="dialog dialog--wide" id="preview-habits" aria-labelledby="preview-habits-title" closedby="any">
+      <header class="dialog__header">
+        <h2 id="preview-habits-title">Habit Tracking Dashboard</h2>
+        <button class="icon-button" type="button" aria-label="Close" title="Close" command="close" commandfor="preview-habits"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </header>
+      <div class="dialog__body">
+        <div class="template-preview">
+          <svg class="thumb" style="--tone: var(--green)" viewBox="0 0 320 180" aria-hidden="true"><use href="#thumb-habits"></use></svg>
+          <div>
+            <p>A month of habits with streaks and a long-term trend.</p>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-flame"></use></svg> Habit tracker</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-stats"></use></svg> 2 streak cards</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-chart"></use></svg> Consistency trend</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <footer class="dialog__footer">
+        <a class="button" href="index.html">Customize First</a>
+        <button class="button button--primary" type="button" command="show-modal" commandfor="use-template">Use Template</button>
+      </footer>
+    </dialog>
+
+    <dialog class="dialog dialog--wide" id="preview-goals" aria-labelledby="preview-goals-title" closedby="any">
+      <header class="dialog__header">
+        <h2 id="preview-goals-title">Goal Tracking Dashboard</h2>
+        <button class="icon-button" type="button" aria-label="Close" title="Close" command="close" commandfor="preview-goals"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </header>
+      <div class="dialog__body">
+        <div class="template-preview">
+          <svg class="thumb" style="--tone: var(--orange)" viewBox="0 0 320 180" aria-hidden="true"><use href="#thumb-goals"></use></svg>
+          <div>
+            <p>See how close you are to each goal, and what is next.</p>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-target"></use></svg> 3 goal rings</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-progressbar"></use></svg> Milestone progress</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <footer class="dialog__footer">
+        <a class="button" href="index.html">Customize First</a>
+        <button class="button button--primary" type="button" command="show-modal" commandfor="use-template">Use Template</button>
+      </footer>
+    </dialog>
+
+    <dialog class="dialog dialog--wide" id="preview-developer" aria-labelledby="preview-developer-title" closedby="any">
+      <header class="dialog__header">
+        <h2 id="preview-developer-title">Developer Dashboard</h2>
+        <button class="icon-button" type="button" aria-label="Close" title="Close" command="close" commandfor="preview-developer"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </header>
+      <div class="dialog__body">
+        <div class="template-preview">
+          <svg class="thumb" style="--tone: var(--blue)" viewBox="0 0 320 180" aria-hidden="true"><use href="#thumb-developer"></use></svg>
+          <div>
+            <p>Coding time, open issues and build health.</p>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-bar"></use></svg> Commits per day</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-list"></use></svg> Open issues</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-chart"></use></svg> Coding time</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-progressbar"></use></svg> Sprint progress</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <footer class="dialog__footer">
+        <a class="button" href="index.html">Customize First</a>
+        <button class="button button--primary" type="button" command="show-modal" commandfor="use-template">Use Template</button>
+      </footer>
+    </dialog>
+
+    <dialog class="dialog dialog--wide" id="preview-weekly" aria-labelledby="preview-weekly-title" closedby="any">
+      <header class="dialog__header">
+        <h2 id="preview-weekly-title">Weekly Planning Dashboard</h2>
+        <button class="icon-button" type="button" aria-label="Close" title="Close" command="close" commandfor="preview-weekly"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </header>
+      <div class="dialog__body">
+        <div class="template-preview">
+          <svg class="thumb" style="--tone: var(--pink)" viewBox="0 0 320 180" aria-hidden="true"><use href="#thumb-weekly"></use></svg>
+          <div>
+            <p>Lay out Monday to Friday, then track what is left.</p>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-list"></use></svg> 5 daily task lists</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-text"></use></svg> Notes</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-progressbar"></use></svg> Week progress</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <footer class="dialog__footer">
+        <a class="button" href="index.html">Customize First</a>
+        <button class="button button--primary" type="button" command="show-modal" commandfor="use-template">Use Template</button>
+      </footer>
+    </dialog>
+
+    <dialog class="dialog dialog--wide" id="preview-finance" aria-labelledby="preview-finance-title" closedby="any">
+      <header class="dialog__header">
+        <h2 id="preview-finance-title">Personal Finance</h2>
+        <button class="icon-button" type="button" aria-label="Close" title="Close" command="close" commandfor="preview-finance"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </header>
+      <div class="dialog__body">
+        <div class="template-preview">
+          <svg class="thumb" style="--tone: var(--green)" viewBox="0 0 320 180" aria-hidden="true"><use href="#thumb-finance"></use></svg>
+          <div>
+            <p>Balances, monthly spending and savings goals.</p>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-chart"></use></svg> Balance over time</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-target"></use></svg> Savings goal</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-stats"></use></svg> Monthly spending</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-table"></use></svg> Recent transactions</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <footer class="dialog__footer">
+        <a class="button" href="index.html">Customize First</a>
+        <button class="button button--primary" type="button" command="show-modal" commandfor="use-template">Use Template</button>
+      </footer>
+    </dialog>
+
+    <dialog class="dialog dialog--wide" id="preview-projects" aria-labelledby="preview-projects-title" closedby="any">
+      <header class="dialog__header">
+        <h2 id="preview-projects-title">Project Management</h2>
+        <button class="icon-button" type="button" aria-label="Close" title="Close" command="close" commandfor="preview-projects"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </header>
+      <div class="dialog__body">
+        <div class="template-preview">
+          <svg class="thumb" style="--tone: var(--pink)" viewBox="0 0 320 180" aria-hidden="true"><use href="#thumb-projects"></use></svg>
+          <div>
+            <p>Track work by stage, with upcoming deadlines.</p>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-list"></use></svg> To do</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-list"></use></svg> In progress</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-list"></use></svg> Done</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <footer class="dialog__footer">
+        <a class="button" href="index.html">Customize First</a>
+        <button class="button button--primary" type="button" command="show-modal" commandfor="use-template">Use Template</button>
+      </footer>
+    </dialog>
+
+    <dialog class="dialog dialog--wide" id="preview-analytics" aria-labelledby="preview-analytics-title" closedby="any">
+      <header class="dialog__header">
+        <h2 id="preview-analytics-title">Analytics Dashboard</h2>
+        <button class="icon-button" type="button" aria-label="Close" title="Close" command="close" commandfor="preview-analytics"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </header>
+      <div class="dialog__body">
+        <div class="template-preview">
+          <svg class="thumb" style="--tone: var(--orange)" viewBox="0 0 320 180" aria-hidden="true"><use href="#thumb-analytics"></use></svg>
+          <div>
+            <p>Traffic, conversion and trends for a product or site.</p>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-stats"></use></svg> 4 stats cards</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-chart"></use></svg> Traffic trend</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-bar"></use></svg> Channels</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-table"></use></svg> Top pages</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <footer class="dialog__footer">
+        <a class="button" href="index.html">Customize First</a>
+        <button class="button button--primary" type="button" command="show-modal" commandfor="use-template">Use Template</button>
+      </footer>
+    </dialog>
+
+    <!-- Icons and thumbnails, drawn above with <use href="#id"> -->
     <svg class="icon-sprite" aria-hidden="true">
       <symbol id="icon-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+      <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+      <symbol id="icon-widgets" viewBox="0 0 24 24"><rect x="14" y="3" width="7" height="7" rx="1"/><path d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3"/></symbol>
       <symbol id="icon-template" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="1"/><rect x="3" y="14" width="9" height="7" rx="1"/><rect x="16" y="14" width="5" height="7" rx="1"/></symbol>
       <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="icon-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></symbol>
+      <symbol id="icon-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+      <symbol id="icon-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+      <symbol id="icon-duplicate" viewBox="0 0 24 24"><path d="M15 12v6"/><path d="M12 15h6"/><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M3 10h18"/></symbol>
+      <symbol id="icon-list" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></symbol>
+      <symbol id="icon-bar" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+      <symbol id="icon-timer" viewBox="0 0 24 24"><path d="M10 2h4"/><path d="m12 14 3-3"/><circle cx="12" cy="14" r="8"/></symbol>
+      <symbol id="icon-stats" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 17v-3"/><path d="M12 17V9"/><path d="M16 17v-6"/></symbol>
+      <symbol id="icon-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+      <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></symbol>
+      <symbol id="icon-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+      <symbol id="icon-progressbar" viewBox="0 0 24 24"><rect x="2" y="9" width="20" height="6" rx="3"/><path d="M6 12h6"/></symbol>
+      <symbol id="icon-text" viewBox="0 0 24 24"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></symbol>
+      <symbol id="icon-table" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></symbol>
+      <symbol id="thumb-student" viewBox="0 0 320 180">
+        <rect class="thumb-block" x="16" y="16" width="130" height="92" rx="6"/><rect class="thumb-ink" x="26.0" y="26.0" width="7" height="7" rx="2"/><rect class="thumb-ink" x="41.7" y="26.0" width="7" height="7" rx="2"/><rect class="thumb-ink" x="57.4" y="26.0" width="7" height="7" rx="2"/><rect class="thumb-ink" x="73.1" y="26.0" width="7" height="7" rx="2"/><rect class="thumb-ink" x="88.9" y="26.0" width="7" height="7" rx="2"/><rect class="thumb-ink" x="104.6" y="26.0" width="7" height="7" rx="2"/><rect class="thumb-ink" x="120.3" y="26.0" width="7" height="7" rx="2"/><rect class="thumb-ink" x="26.0" y="44.5" width="7" height="7" rx="2"/><rect class="thumb-ink" x="41.7" y="44.5" width="7" height="7" rx="2"/><rect class="thumb-ink" x="57.4" y="44.5" width="7" height="7" rx="2"/><rect class="thumb-ink" x="73.1" y="44.5" width="7" height="7" rx="2"/><rect class="thumb-ink" x="88.9" y="44.5" width="7" height="7" rx="2"/><rect class="thumb-ink" x="104.6" y="44.5" width="7" height="7" rx="2"/><rect class="thumb-ink" x="120.3" y="44.5" width="7" height="7" rx="2"/><rect class="thumb-ink" x="26.0" y="63.0" width="7" height="7" rx="2"/><rect class="thumb-ink" x="41.7" y="63.0" width="7" height="7" rx="2"/><rect class="thumb-ink" x="57.4" y="63.0" width="7" height="7" rx="2"/><rect class="thumb-tone" x="73.1" y="63.0" width="7" height="7" rx="2"/><rect class="thumb-ink" x="88.9" y="63.0" width="7" height="7" rx="2"/><rect class="thumb-ink" x="104.6" y="63.0" width="7" height="7" rx="2"/><rect class="thumb-ink" x="120.3" y="63.0" width="7" height="7" rx="2"/><rect class="thumb-ink" x="26.0" y="81.5" width="7" height="7" rx="2"/><rect class="thumb-ink" x="41.7" y="81.5" width="7" height="7" rx="2"/><rect class="thumb-ink" x="57.4" y="81.5" width="7" height="7" rx="2"/><rect class="thumb-ink" x="73.1" y="81.5" width="7" height="7" rx="2"/><rect class="thumb-ink" x="88.9" y="81.5" width="7" height="7" rx="2"/><rect class="thumb-ink" x="104.6" y="81.5" width="7" height="7" rx="2"/><rect class="thumb-ink" x="120.3" y="81.5" width="7" height="7" rx="2"/>
+        <rect class="thumb-block" x="155" y="16" width="149" height="92" rx="6"/><circle class="thumb-tone" cx="168" cy="30.0" r="3"/><rect class="thumb-ink" x="177" y="28.0" width="103.5" height="4" rx="2"/><circle class="thumb-tone" cx="168" cy="46.0" r="3"/><rect class="thumb-ink" x="177" y="44.0" width="74.8" height="4" rx="2"/><circle class="thumb-tone" cx="168" cy="62.0" r="3"/><rect class="thumb-ink" x="177" y="60.0" width="92" height="4" rx="2"/><circle class="thumb-tone" cx="168" cy="78.0" r="3"/><rect class="thumb-ink" x="177" y="76.0" width="63.3" height="4" rx="2"/><circle class="thumb-tone" cx="168" cy="94.0" r="3"/><rect class="thumb-ink" x="177" y="92.0" width="86.2" height="4" rx="2"/>
+        <rect class="thumb-block" x="16" y="117" width="190" height="47" rx="6"/><rect class="thumb-tone" x="32.8" y="144.2" width="20.4" height="10.8" rx="2"/><rect class="thumb-tone" x="66.8" y="133.4" width="20.4" height="21.6" rx="2"/><rect class="thumb-tone" x="100.8" y="138.8" width="20.4" height="16.2" rx="2"/><rect class="thumb-tone" x="134.8" y="128" width="20.4" height="27" rx="2"/><rect class="thumb-tone" x="168.8" y="141.5" width="20.4" height="13.5" rx="2"/>
+        <rect class="thumb-block" x="215" y="117" width="89" height="47" rx="6"/><rect class="thumb-ink" x="224" y="126" width="31.15" height="4" rx="2"/><rect class="thumb-tone" x="224" y="136" width="44.5" height="8" rx="2"/>
+      </symbol>
+      <symbol id="thumb-productivity" viewBox="0 0 320 180">
+        <rect class="thumb-block" x="16" y="16" width="90" height="36" rx="6"/><rect class="thumb-ink" x="25" y="25" width="31.5" height="4" rx="2"/><rect class="thumb-tone" x="25" y="35" width="45" height="8" rx="2"/>
+        <rect class="thumb-block" x="115" y="16" width="90" height="36" rx="6"/><rect class="thumb-ink" x="124" y="25" width="31.5" height="4" rx="2"/><rect class="thumb-tone" x="124" y="35" width="45" height="8" rx="2"/>
+        <rect class="thumb-block" x="214" y="16" width="90" height="36" rx="6"/><rect class="thumb-ink" x="223" y="25" width="31.5" height="4" rx="2"/><rect class="thumb-tone" x="223" y="35" width="45" height="8" rx="2"/>
+        <rect class="thumb-block" x="16" y="61" width="172" height="103" rx="6"/><rect class="thumb-tone" x="30.3" y="113.5" width="13" height="41.5" rx="2"/><rect class="thumb-tone" x="52.1" y="96.9" width="13" height="58.1" rx="2"/><rect class="thumb-tone" x="73.8" y="117.7" width="13" height="37.4" rx="2"/><rect class="thumb-tone" x="95.5" y="80.3" width="13" height="74.7" rx="2"/><rect class="thumb-tone" x="117.2" y="101.0" width="13" height="54.0" rx="2"/><rect class="thumb-tone" x="138.9" y="130.1" width="13" height="24.9" rx="2"/><rect class="thumb-tone" x="160.6" y="121.8" width="13" height="33.2" rx="2"/>
+        <rect class="thumb-block" x="197" y="61" width="107" height="103" rx="6"/><circle class="thumb-tone" cx="210" cy="78.4" r="3"/><rect class="thumb-ink" x="219" y="76.4" width="65.7" height="4" rx="2"/><circle class="thumb-tone" cx="210" cy="101.1" r="3"/><rect class="thumb-ink" x="219" y="99.1" width="47.5" height="4" rx="2"/><circle class="thumb-tone" cx="210" cy="123.9" r="3"/><rect class="thumb-ink" x="219" y="121.9" width="58.4" height="4" rx="2"/><circle class="thumb-tone" cx="210" cy="146.6" r="3"/><rect class="thumb-ink" x="219" y="144.6" width="40.2" height="4" rx="2"/>
+      </symbol>
+      <symbol id="thumb-minimal" viewBox="0 0 320 180">
+        <rect class="thumb-block" x="56" y="30" width="208" height="56" rx="6"/><rect class="thumb-ink" x="72" y="44" width="60" height="5" rx="2"/><rect class="thumb-tone" x="72" y="57" width="110" height="14" rx="2"/>
+        <rect class="thumb-block" x="56" y="95" width="208" height="55" rx="6"/><circle class="thumb-tone" cx="69" cy="108.2" r="3"/><rect class="thumb-ink" x="78" y="106.2" width="156.6" height="4" rx="2"/><circle class="thumb-tone" cx="69" cy="122.5" r="3"/><rect class="thumb-ink" x="78" y="120.5" width="113.1" height="4" rx="2"/><circle class="thumb-tone" cx="69" cy="136.8" r="3"/><rect class="thumb-ink" x="78" y="134.8" width="139.2" height="4" rx="2"/>
+      </symbol>
+      <symbol id="thumb-habits" viewBox="0 0 320 180">
+        <rect class="thumb-block" x="16" y="16" width="188" height="100" rx="6"/><rect class="thumb-ink" x="26.0" y="26.0" width="7" height="7" rx="2"/><rect class="thumb-tone" x="50.0" y="26.0" width="7" height="7" rx="2"/><rect class="thumb-tone" x="74.0" y="26.0" width="7" height="7" rx="2"/><rect class="thumb-tone" x="98.0" y="26.0" width="7" height="7" rx="2"/><rect class="thumb-tone" x="122.0" y="26.0" width="7" height="7" rx="2"/><rect class="thumb-ink" x="146.0" y="26.0" width="7" height="7" rx="2"/><rect class="thumb-tone" x="170.0" y="26.0" width="7" height="7" rx="2"/><rect class="thumb-tone" x="26.0" y="46.5" width="7" height="7" rx="2"/><rect class="thumb-ink" x="50.0" y="46.5" width="7" height="7" rx="2"/><rect class="thumb-tone" x="74.0" y="46.5" width="7" height="7" rx="2"/><rect class="thumb-tone" x="98.0" y="46.5" width="7" height="7" rx="2"/><rect class="thumb-tone" x="122.0" y="46.5" width="7" height="7" rx="2"/><rect class="thumb-tone" x="146.0" y="46.5" width="7" height="7" rx="2"/><rect class="thumb-ink" x="170.0" y="46.5" width="7" height="7" rx="2"/><rect class="thumb-tone" x="26.0" y="67.0" width="7" height="7" rx="2"/><rect class="thumb-tone" x="50.0" y="67.0" width="7" height="7" rx="2"/><rect class="thumb-ink" x="74.0" y="67.0" width="7" height="7" rx="2"/><rect class="thumb-tone" x="98.0" y="67.0" width="7" height="7" rx="2"/><rect class="thumb-tone" x="122.0" y="67.0" width="7" height="7" rx="2"/><rect class="thumb-tone" x="146.0" y="67.0" width="7" height="7" rx="2"/><rect class="thumb-tone" x="170.0" y="67.0" width="7" height="7" rx="2"/><rect class="thumb-tone" x="26.0" y="87.5" width="7" height="7" rx="2"/><rect class="thumb-tone" x="50.0" y="87.5" width="7" height="7" rx="2"/><rect class="thumb-tone" x="74.0" y="87.5" width="7" height="7" rx="2"/><rect class="thumb-ink" x="98.0" y="87.5" width="7" height="7" rx="2"/><rect class="thumb-tone" x="122.0" y="87.5" width="7" height="7" rx="2"/><rect class="thumb-tone" x="146.0" y="87.5" width="7" height="7" rx="2"/><rect class="thumb-tone" x="170.0" y="87.5" width="7" height="7" rx="2"/>
+        <rect class="thumb-block" x="213" y="16" width="91" height="46" rx="6"/><rect class="thumb-ink" x="222" y="25" width="31.85" height="4" rx="2"/><rect class="thumb-tone" x="222" y="35" width="45.5" height="8" rx="2"/>
+        <rect class="thumb-block" x="213" y="70" width="91" height="46" rx="6"/><rect class="thumb-ink" x="222" y="79" width="31.85" height="4" rx="2"/><rect class="thumb-tone" x="222" y="89" width="45.5" height="8" rx="2"/>
+        <rect class="thumb-block" x="16" y="125" width="288" height="39" rx="6"/><polyline class="thumb-line" points="26,150 71,146 115,147 160,143 205,141 249,142 294,137"/>
+      </symbol>
+      <symbol id="thumb-goals" viewBox="0 0 320 180">
+        <rect class="thumb-block" x="16" y="16" width="91" height="84" rx="6"/><circle class="thumb-track" cx="61.5" cy="58.0" r="28.0"/><circle class="thumb-ring" cx="61.5" cy="58.0" r="28.0" stroke-dasharray="127 176" transform="rotate(-90 61.5 58.0)"/>
+        <rect class="thumb-block" x="115" y="16" width="91" height="84" rx="6"/><circle class="thumb-track" cx="160.5" cy="58.0" r="28.0"/><circle class="thumb-ring" cx="160.5" cy="58.0" r="28.0" stroke-dasharray="79 176" transform="rotate(-90 160.5 58.0)"/>
+        <rect class="thumb-block" x="214" y="16" width="90" height="84" rx="6"/><circle class="thumb-track" cx="259.0" cy="58.0" r="28.0"/><circle class="thumb-ring" cx="259.0" cy="58.0" r="28.0" stroke-dasharray="158 176" transform="rotate(-90 259.0 58.0)"/>
+        <rect class="thumb-block" x="16" y="109" width="288" height="55" rx="6"/><rect class="thumb-ink" x="26" y="116.0" width="107.2" height="4" rx="2"/><rect class="thumb-item" x="26" y="124.0" width="268" height="5" rx="2"/><rect class="thumb-tone" x="26" y="124.0" width="187.6" height="5" rx="2"/><rect class="thumb-ink" x="26" y="138.5" width="107.2" height="4" rx="2"/><rect class="thumb-item" x="26" y="146.5" width="268" height="5" rx="2"/><rect class="thumb-tone" x="26" y="146.5" width="120.6" height="5" rx="2"/>
+      </symbol>
+      <symbol id="thumb-developer" viewBox="0 0 320 180">
+        <rect class="thumb-block" x="16" y="16" width="188" height="72" rx="6"/><rect class="thumb-tone" x="29.4" y="63.4" width="10.1" height="15.6" rx="2"/><rect class="thumb-tone" x="46.2" y="47.8" width="10.1" height="31.2" rx="2"/><rect class="thumb-tone" x="63.0" y="68.6" width="10.1" height="10.4" rx="2"/><rect class="thumb-tone" x="79.8" y="37.4" width="10.1" height="41.6" rx="2"/><rect class="thumb-tone" x="96.6" y="53.0" width="10.1" height="26.0" rx="2"/><rect class="thumb-tone" x="113.4" y="32.2" width="10.1" height="46.8" rx="2"/><rect class="thumb-tone" x="130.2" y="58.2" width="10.1" height="20.8" rx="2"/><rect class="thumb-tone" x="147.0" y="42.6" width="10.1" height="36.4" rx="2"/><rect class="thumb-tone" x="163.8" y="50.4" width="10.1" height="28.6" rx="2"/><rect class="thumb-tone" x="180.6" y="63.4" width="10.1" height="15.6" rx="2"/>
+        <rect class="thumb-block" x="213" y="16" width="91" height="148" rx="6"/><circle class="thumb-tone" cx="226" cy="33.3" r="3"/><rect class="thumb-ink" x="235" y="31.3" width="51.3" height="4" rx="2"/><circle class="thumb-tone" cx="226" cy="56.0" r="3"/><rect class="thumb-ink" x="235" y="54.0" width="37.1" height="4" rx="2"/><circle class="thumb-tone" cx="226" cy="78.7" r="3"/><rect class="thumb-ink" x="235" y="76.7" width="45.6" height="4" rx="2"/><circle class="thumb-tone" cx="226" cy="101.3" r="3"/><rect class="thumb-ink" x="235" y="99.3" width="31.4" height="4" rx="2"/><circle class="thumb-tone" cx="226" cy="124.0" r="3"/><rect class="thumb-ink" x="235" y="122.0" width="42.8" height="4" rx="2"/><circle class="thumb-tone" cx="226" cy="146.7" r="3"/><rect class="thumb-ink" x="235" y="144.7" width="51.3" height="4" rx="2"/>
+        <rect class="thumb-block" x="16" y="97" width="90" height="67" rx="6"/><polyline class="thumb-line" points="26,140 49,126 73,130 96,112"/>
+        <rect class="thumb-block" x="115" y="97" width="89" height="67" rx="6"/><rect class="thumb-ink" x="125" y="104.0" width="27.6" height="4" rx="2"/><rect class="thumb-item" x="125" y="112.0" width="69" height="5" rx="2"/><rect class="thumb-tone" x="125" y="112.0" width="55.2" height="5" rx="2"/><rect class="thumb-ink" x="125" y="132.5" width="27.6" height="4" rx="2"/><rect class="thumb-item" x="125" y="140.5" width="69" height="5" rx="2"/><rect class="thumb-tone" x="125" y="140.5" width="34.5" height="5" rx="2"/>
+      </symbol>
+      <symbol id="thumb-weekly" viewBox="0 0 320 180">
+        <rect class="thumb-block" x="16.0" y="16" width="52.4" height="100" rx="6"/><rect class="thumb-tone" x="24.0" y="25" width="23.58" height="4" rx="2"/><rect class="thumb-item" x="22.0" y="36" width="40.4" height="19" rx="4"/><rect class="thumb-item" x="22.0" y="60" width="40.4" height="19" rx="4"/><rect class="thumb-item" x="22.0" y="84" width="40.4" height="19" rx="4"/>
+        <rect class="thumb-block" x="74.4" y="16" width="52.4" height="100" rx="6"/><rect class="thumb-tone" x="82.4" y="25" width="23.58" height="4" rx="2"/><rect class="thumb-item" x="80.4" y="36" width="40.4" height="19" rx="4"/><rect class="thumb-item" x="80.4" y="60" width="40.4" height="19" rx="4"/>
+        <rect class="thumb-block" x="132.8" y="16" width="52.4" height="100" rx="6"/><rect class="thumb-tone" x="140.8" y="25" width="23.58" height="4" rx="2"/><rect class="thumb-item" x="138.8" y="36" width="40.4" height="19" rx="4"/><rect class="thumb-item" x="138.8" y="60" width="40.4" height="19" rx="4"/><rect class="thumb-item" x="138.8" y="84" width="40.4" height="19" rx="4"/>
+        <rect class="thumb-block" x="191.2" y="16" width="52.4" height="100" rx="6"/><rect class="thumb-tone" x="199.2" y="25" width="23.58" height="4" rx="2"/><rect class="thumb-item" x="197.2" y="36" width="40.4" height="19" rx="4"/>
+        <rect class="thumb-block" x="249.6" y="16" width="52.4" height="100" rx="6"/><rect class="thumb-tone" x="257.6" y="25" width="23.58" height="4" rx="2"/><rect class="thumb-item" x="255.6" y="36" width="40.4" height="19" rx="4"/><rect class="thumb-item" x="255.6" y="60" width="40.4" height="19" rx="4"/>
+        <rect class="thumb-block" x="16" y="125" width="140" height="39" rx="6"/><circle class="thumb-tone" cx="29" cy="137.8" r="3"/><rect class="thumb-ink" x="38" y="135.8" width="95.4" height="4" rx="2"/><circle class="thumb-tone" cx="29" cy="151.2" r="3"/><rect class="thumb-ink" x="38" y="149.2" width="68.9" height="4" rx="2"/>
+        <rect class="thumb-block" x="165" y="125" width="139" height="39" rx="6"/><rect class="thumb-ink" x="175" y="132.0" width="47.6" height="4" rx="2"/><rect class="thumb-item" x="175" y="140.0" width="119" height="5" rx="2"/><rect class="thumb-tone" x="175" y="140.0" width="71.4" height="5" rx="2"/>
+      </symbol>
+      <symbol id="thumb-finance" viewBox="0 0 320 180">
+        <rect class="thumb-block" x="16" y="16" width="188" height="84" rx="6"/><polyline class="thumb-line" points="26,77 54,68 82,71 110,55 138,58 166,42 194,32"/>
+        <rect class="thumb-block" x="213" y="16" width="91" height="84" rx="6"/><circle class="thumb-track" cx="258.5" cy="58.0" r="28.0"/><circle class="thumb-ring" cx="258.5" cy="58.0" r="28.0" stroke-dasharray="113 176" transform="rotate(-90 258.5 58.0)"/>
+        <rect class="thumb-block" x="16" y="109" width="90" height="55" rx="6"/><rect class="thumb-ink" x="25" y="118" width="31.5" height="4" rx="2"/><rect class="thumb-tone" x="25" y="128" width="45" height="8" rx="2"/>
+        <rect class="thumb-block" x="115" y="109" width="189" height="55" rx="6"/><circle class="thumb-tone" cx="128" cy="122.2" r="3"/><rect class="thumb-ink" x="137" y="120.2" width="139.5" height="4" rx="2"/><circle class="thumb-tone" cx="128" cy="136.5" r="3"/><rect class="thumb-ink" x="137" y="134.5" width="100.8" height="4" rx="2"/><circle class="thumb-tone" cx="128" cy="150.8" r="3"/><rect class="thumb-ink" x="137" y="148.8" width="124" height="4" rx="2"/>
+      </symbol>
+      <symbol id="thumb-projects" viewBox="0 0 320 180">
+        <rect class="thumb-block" x="16" y="16" width="90" height="148" rx="6"/><rect class="thumb-tone" x="24" y="25" width="40.5" height="4" rx="2"/><rect class="thumb-item" x="22" y="36" width="78" height="19" rx="4"/><rect class="thumb-item" x="22" y="60" width="78" height="19" rx="4"/><rect class="thumb-item" x="22" y="84" width="78" height="19" rx="4"/><rect class="thumb-item" x="22" y="108" width="78" height="19" rx="4"/><rect class="thumb-item" x="22" y="132" width="78" height="19" rx="4"/>
+        <rect class="thumb-block" x="115" y="16" width="90" height="148" rx="6"/><rect class="thumb-tone" x="123" y="25" width="40.5" height="4" rx="2"/><rect class="thumb-item" x="121" y="36" width="78" height="19" rx="4"/><rect class="thumb-item" x="121" y="60" width="78" height="19" rx="4"/><rect class="thumb-item" x="121" y="84" width="78" height="19" rx="4"/>
+        <rect class="thumb-block" x="214" y="16" width="90" height="148" rx="6"/><rect class="thumb-tone" x="222" y="25" width="40.5" height="4" rx="2"/><rect class="thumb-item" x="220" y="36" width="78" height="19" rx="4"/><rect class="thumb-item" x="220" y="60" width="78" height="19" rx="4"/><rect class="thumb-item" x="220" y="84" width="78" height="19" rx="4"/><rect class="thumb-item" x="220" y="108" width="78" height="19" rx="4"/>
+      </symbol>
+      <symbol id="thumb-analytics" viewBox="0 0 320 180">
+        <rect class="thumb-block" x="16" y="16" width="65" height="36" rx="6"/><rect class="thumb-ink" x="25" y="25" width="22.75" height="4" rx="2"/><rect class="thumb-tone" x="25" y="35" width="32.5" height="8" rx="2"/>
+        <rect class="thumb-block" x="90" y="16" width="65" height="36" rx="6"/><rect class="thumb-ink" x="99" y="25" width="22.75" height="4" rx="2"/><rect class="thumb-tone" x="99" y="35" width="32.5" height="8" rx="2"/>
+        <rect class="thumb-block" x="165" y="16" width="65" height="36" rx="6"/><rect class="thumb-ink" x="174" y="25" width="22.75" height="4" rx="2"/><rect class="thumb-tone" x="174" y="35" width="32.5" height="8" rx="2"/>
+        <rect class="thumb-block" x="239" y="16" width="65" height="36" rx="6"/><rect class="thumb-ink" x="248" y="25" width="22.75" height="4" rx="2"/><rect class="thumb-tone" x="248" y="35" width="32.5" height="8" rx="2"/>
+        <rect class="thumb-block" x="16" y="61" width="288" height="60" rx="6"/><polyline class="thumb-line" points="26,99 64,91 103,95 141,83 179,89 217,79 256,83 294,73"/>
+        <rect class="thumb-block" x="16" y="130" width="140" height="34" rx="6"/><rect class="thumb-tone" x="30.8" y="148.0" width="14.4" height="7.0" rx="2"/><rect class="thumb-tone" x="54.8" y="143.8" width="14.4" height="11.2" rx="2"/><rect class="thumb-tone" x="78.8" y="146.6" width="14.4" height="8.4" rx="2"/><rect class="thumb-tone" x="102.8" y="141" width="14.4" height="14" rx="2"/><rect class="thumb-tone" x="126.8" y="145.2" width="14.4" height="9.8" rx="2"/>
+        <rect class="thumb-block" x="165" y="130" width="139" height="34" rx="6"/><circle class="thumb-tone" cx="178" cy="141.5" r="3"/><rect class="thumb-ink" x="187" y="139.5" width="94.5" height="4" rx="2"/><circle class="thumb-tone" cx="178" cy="152.5" r="3"/><rect class="thumb-ink" x="187" y="150.5" width="68.2" height="4" rx="2"/>
+      </symbol>
     </svg>
   </body>
 </html>

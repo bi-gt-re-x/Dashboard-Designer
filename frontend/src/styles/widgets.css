@@ -347,11 +347,11 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+  gap: 16px;
 }
 
 .pie__chart {
-  width: 148px;
+  width: 124px;
   flex: none;
 }
 
@@ -378,7 +378,7 @@
   display: grid;
   flex: 1;
   gap: 10px;
-  min-width: 130px;
+  min-width: 168px;
 }
 
 .pie__legend li {
@@ -393,6 +393,10 @@
   border-radius: 3px;
   background: var(--series);
   content: "";
+}
+
+.pie__legend .hint {
+  white-space: nowrap;
 }
 
 .pie__legend strong {
@@ -532,6 +536,8 @@
 }
 
 .habits input {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 22px;
   height: 22px;

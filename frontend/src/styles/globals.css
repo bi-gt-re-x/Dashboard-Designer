@@ -340,6 +340,8 @@ button:disabled {
     min-height: 54px;
     padding: 0 2px;
     font-size: 12px;
+    line-height: 1.2;
+    text-align: center;
   }
 
   .main {
