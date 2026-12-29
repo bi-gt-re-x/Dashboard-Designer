@@ -49,9 +49,16 @@
   --radius-lg: 16px;
   --shadow: 0 16px 40px light-dark(rgb(20 24 50 / 0.18), rgb(0 0 0 / 0.5));
 
-  --sidebar-width: 236px;
-  --properties-width: 296px;
-  --topbar-height: 68px;
+  /* Spacing. Smaller windows override these at the end of this file. */
+  --page-padding: 48px;
+  --canvas-padding: 32px;
+  --gap: 26px;
+  --widget-padding: 26px;
+  --section-gap: 40px;
+
+  --sidebar-width: 264px;
+  --properties-width: 336px;
+  --topbar-height: 76px;
 
   --font: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -210,8 +217,8 @@ button:disabled {
   grid-area: topbar;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 0 20px;
+  gap: 20px;
+  padding: 0 28px;
   border-bottom: 1px solid var(--border);
   background: var(--panel);
 }
@@ -223,7 +230,7 @@ button:disabled {
 
 .topbar__actions {
   display: flex;
-  gap: 10px;
+  gap: 12px;
 }
 
 .main {
@@ -238,8 +245,8 @@ button:disabled {
   display: flex;
   grid-area: sidebar;
   flex-direction: column;
-  gap: 20px;
-  padding: 0 16px 16px;
+  gap: 28px;
+  padding: 0 20px 20px;
   border-right: 1px solid var(--border);
   background: var(--panel);
   overflow-y: auto;
@@ -264,15 +271,15 @@ button:disabled {
 
 .nav {
   display: grid;
-  gap: 4px;
+  gap: 6px;
 }
 
 .nav__link {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 38px;
-  padding: 0 12px;
+  min-height: 42px;
+  padding: 0 14px;
   border-radius: var(--radius-sm);
   color: var(--text-muted);
   font-weight: 500;
@@ -294,6 +301,20 @@ button:disabled {
 }
 
 /* ---------- Smaller screens ---------- */
+@media (max-width: 1500px) {
+  :root {
+    --page-padding: 36px;
+    --canvas-padding: 24px;
+    --gap: 20px;
+    --widget-padding: 20px;
+    --section-gap: 32px;
+
+    --sidebar-width: 240px;
+    --properties-width: 300px;
+    --topbar-height: 70px;
+  }
+}
+
 @media (max-width: 1120px) {
   .app--panel {
     grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
@@ -306,6 +327,11 @@ button:disabled {
 }
 
 @media (max-width: 800px) {
+  :root {
+    --page-padding: 18px;
+    --canvas-padding: 16px;
+  }
+
   .app {
     display: block;
     height: auto;
@@ -318,8 +344,8 @@ button:disabled {
   }
 
   .sidebar {
-    gap: 12px;
-    padding-bottom: 12px;
+    gap: 14px;
+    padding: 0 16px 14px;
     border-right: 0;
     border-bottom: 1px solid var(--border);
     overflow: visible;

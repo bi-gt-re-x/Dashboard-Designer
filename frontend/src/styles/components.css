@@ -115,7 +115,7 @@
 /* ---------- Form fields ---------- */
 .field {
   display: grid;
-  gap: 6px;
+  gap: 8px;
 }
 
 .field__label {
@@ -272,7 +272,7 @@ textarea.input {
 
 .checkbox-list {
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 
 .switch {
@@ -386,8 +386,8 @@ textarea.input {
   position: relative;
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 12px 14px;
+  gap: 14px;
+  padding: 15px 18px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
@@ -420,7 +420,7 @@ textarea.input {
 
 .options {
   display: grid;
-  gap: 8px;
+  gap: 10px;
 }
 
 /* ---------- Tabs ---------- */
@@ -486,8 +486,8 @@ textarea.input {
   align-items: center;
   gap: 10px;
   width: 100%;
-  min-height: 34px;
-  padding: 6px 10px;
+  min-height: 38px;
+  padding: 7px 12px;
   border: 0;
   border-radius: 7px;
   background: transparent;
@@ -535,13 +535,13 @@ textarea.input {
 
 /* A popover holding form controls instead of menu items. */
 .popover {
-  width: 316px;
-  padding: 16px;
+  width: 340px;
+  padding: 20px;
 }
 
 .popover__body {
   display: grid;
-  gap: 16px;
+  gap: 20px;
 }
 
 kbd {
@@ -558,8 +558,8 @@ kbd {
 /* ---------- Dialogs ----------
    Native dialogs: <button command="show-modal" commandfor="id">. */
 .dialog {
-  width: min(480px, calc(100vw - 32px));
-  max-height: min(760px, calc(100dvh - 32px));
+  width: min(540px, calc(100vw - 32px));
+  max-height: min(820px, calc(100dvh - 32px));
   padding: 0;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
@@ -570,7 +570,7 @@ kbd {
 }
 
 .dialog--wide {
-  width: min(720px, calc(100vw - 32px));
+  width: min(860px, calc(100vw - 32px));
 }
 
 .dialog::backdrop {
@@ -585,7 +585,7 @@ kbd {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 16px 16px 12px 22px;
+  padding: 22px 22px 16px 28px;
   background: var(--panel);
 }
 
@@ -596,8 +596,8 @@ kbd {
 
 .dialog__body {
   display: grid;
-  gap: 16px;
-  padding: 2px 22px 20px;
+  gap: 22px;
+  padding: 4px 28px 28px;
 }
 
 .dialog__body > p {
@@ -609,8 +609,8 @@ kbd {
   bottom: 0;
   display: flex;
   justify-content: flex-end;
-  gap: 10px;
-  padding: 14px 22px;
+  gap: 12px;
+  padding: 18px 28px;
   border-top: 1px solid var(--border);
   background: var(--panel);
 }
@@ -620,7 +620,7 @@ kbd {
   display: grid;
   justify-items: center;
   gap: 4px;
-  padding: 26px 16px;
+  padding: 34px 20px;
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius);
   background: var(--surface);
@@ -718,7 +718,7 @@ kbd {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 12px 14px;
+  padding: 16px 18px;
   border: 1px solid color-mix(in srgb, var(--tone, var(--accent)) 35%, transparent);
   border-radius: var(--radius);
   background: color-mix(in srgb, var(--tone, var(--accent)) 10%, transparent);
@@ -820,4 +820,39 @@ kbd {
   .notice {
     flex-wrap: wrap;
   }
+}
+
+/* ---------- Tooltip ---------- */
+.tooltip {
+  position: relative;
+  display: inline-flex;
+}
+
+.tooltip__text {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 6px);
+  left: 50%;
+  padding: 4px 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  translate: -50% 0;
+  white-space: nowrap;
+  transition: opacity 150ms;
+}
+
+.tooltip:is(:hover, :focus-within) .tooltip__text {
+  opacity: 1;
+}
+
+/* ---------- Form inside a dialog ---------- */
+.form {
+  display: grid;
+  gap: 20px;
 }

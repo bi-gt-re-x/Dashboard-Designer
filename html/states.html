@@ -4,14 +4,15 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Editor States · Dashboard Studio</title>
+    <link rel="icon" href="../frontend/public/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;display=swap">
-    <link rel="stylesheet" href="./src/styles/globals.css">
-    <link rel="stylesheet" href="./src/styles/components.css">
-    <link rel="stylesheet" href="./src/styles/widgets.css">
-    <link rel="stylesheet" href="./src/styles/editor.css">
-    <link rel="stylesheet" href="./src/styles/pages.css">
+    <link rel="stylesheet" href="../frontend/src/styles/globals.css">
+    <link rel="stylesheet" href="../frontend/src/styles/components.css">
+    <link rel="stylesheet" href="../frontend/src/styles/widgets.css">
+    <link rel="stylesheet" href="../frontend/src/styles/editor.css">
+    <link rel="stylesheet" href="../frontend/src/styles/pages.css">
   </head>
   <body>
     <div class="app">
@@ -366,6 +367,25 @@
             </section>
 
             <section class="state">
+              <h3>Dashboard with a broken configuration</h3>
+              <p>Replaces the thumbnail on All Dashboards when validation fails. Recover opens the repair choices.</p>
+              <div class="state__stage">
+                <div class="cards">
+                  <article class="card">
+                    <div class="card__error"><svg class="icon" aria-hidden="true"><use href="#icon-alert"></use></svg> Needs repair</div>
+                    <div class="card__body">
+                      <div class="card__title">
+                        <h3>Sales Overview</h3>
+                        <button class="button button--small" type="button" command="show-modal" commandfor="recover-dashboard">Recover</button>
+                      </div>
+                      <p class="card__meta">3 problems in the saved configuration</p>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </section>
+
+            <section class="state">
               <h3>Recovery notices</h3>
               <p>Shown above the canvas after loading.</p>
               <div class="state__stage">
@@ -390,6 +410,37 @@
 
     <!-- Menus: opened by buttons with popovertarget="id". Dialogs: opened by
          buttons with command="show-modal" commandfor="id". -->
+
+    <dialog class="dialog" id="recover-dashboard" aria-labelledby="recover-dashboard-title" closedby="any">
+      <header class="dialog__header">
+        <h2 id="recover-dashboard-title">This dashboard couldn't be loaded</h2>
+        <button class="icon-button" type="button" aria-label="Close" title="Close" command="close" commandfor="recover-dashboard"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </header>
+      <form method="dialog">
+        <div class="dialog__body">
+          <div class="notice notice--danger">
+            <svg class="icon" aria-hidden="true"><use href="#icon-alert"></use></svg>
+            <div>
+              <strong>3 problems in the saved configuration</strong>
+              <ul>
+                <li>Widget 4 has an unknown type, “sales-map”.</li>
+                <li>Widget 6 is missing its layout.</li>
+                <li>Widget 7 is wider than the 12-column grid.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="options">
+            <label class="option"><input type="radio" name="recover-with" checked><span><strong>Repair it</strong> <span class="hint">Remove widget 4 and give widgets 6 and 7 a default layout.</span></span></label>
+            <label class="option"><input type="radio" name="recover-with"><span><strong>Restore the last working version</strong> <span class="hint">Saved Apr 20, 4:15 PM.</span></span></label>
+            <label class="option"><input type="radio" name="recover-with"><span><strong>Start from the default dashboard</strong> <span class="hint">The broken configuration is kept as an export.</span></span></label>
+          </div>
+        </div>
+        <footer class="dialog__footer">
+          <button class="button" type="button" command="close" commandfor="recover-dashboard">Cancel</button>
+          <button class="button button--primary" type="submit">Recover</button>
+        </footer>
+      </form>
+    </dialog>
 
     <div class="menu" id="widget-menu" popover>
       <button class="menu__item" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg> Copy <kbd>⌘C</kbd></button>
@@ -420,8 +471,8 @@
       <symbol id="icon-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
       <symbol id="icon-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
       <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
-      <symbol id="icon-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
       <symbol id="icon-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+      <symbol id="icon-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
     </svg>
   </body>
 </html>

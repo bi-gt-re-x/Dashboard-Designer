@@ -1,22 +1,25 @@
 /* All Dashboards, Widgets, Templates, Settings, and the editor states page. */
 
+/* Line page titles up with the content below them. */
+.topbar {
+  padding-inline: var(--page-padding);
+}
+
 .page {
-  max-width: 1180px;
-  margin-inline: auto;
-  padding: 32px 28px 48px;
+  padding: 40px var(--page-padding) 64px;
 }
 
 .page__intro {
-  margin-bottom: 24px;
+  margin-bottom: 32px;
 }
 
 .page__intro h2 {
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 700;
 }
 
 .page__intro p {
-  margin-top: 4px;
+  margin-top: 8px;
   color: var(--text-muted);
   font-size: 15px;
 }
@@ -25,12 +28,12 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
+  gap: 16px;
+  margin-bottom: 32px;
 }
 
 .page__toolbar .search {
-  flex: 0 1 280px;
+  flex: 0 1 360px;
 }
 
 .page__toolbar .select {
@@ -41,8 +44,8 @@
 /* ---------- Cards: dashboards and templates ---------- */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 32px;
 }
 
 .card {
@@ -66,8 +69,8 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 6px;
-  padding: 16px 18px 18px;
+  gap: 8px;
+  padding: 24px;
 }
 
 .card__title {
@@ -82,7 +85,18 @@
   font-weight: 600;
 }
 
-/* The dashboard name link covers the whole card. */
+.card__open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+/* The dashboard name covers the whole card, so clicking anywhere opens it. */
+.card__open::after,
 .card__title h3 a::after {
   position: absolute;
   inset: 0;
@@ -110,9 +124,9 @@
 .card__actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 12px;
   margin-top: auto;
-  padding-top: 12px;
+  padding-top: 20px;
 }
 
 .card__error {
@@ -171,7 +185,7 @@
 
 /* ---------- Category filters: hide whatever doesn't match ---------- */
 .filters {
-  margin-bottom: 24px;
+  margin-bottom: 32px;
 }
 
 .page:has(#category-productivity:checked) [data-category]:not([data-category="productivity"]),
@@ -189,13 +203,13 @@
 .template-preview {
   display: grid;
   grid-template-columns: 1.5fr 1fr;
-  gap: 22px;
+  gap: 32px;
 }
 
 .template-preview ul {
   display: grid;
-  gap: 8px;
-  margin-top: 10px;
+  gap: 12px;
+  margin-top: 18px;
   color: var(--text-muted);
 }
 
@@ -214,20 +228,20 @@
 /* ---------- Widget library ---------- */
 .widget-library {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 28px 20px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 44px 32px;
 }
 
 .library-entry {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
   min-width: 0;
 }
 
 .library-entry .widget {
   flex: 1;
-  min-height: 250px;
+  min-height: 280px;
 }
 
 .library-entry .widget:has(> .widget__select:checked) {
@@ -254,8 +268,8 @@
 
 .properties__intro {
   display: grid;
-  gap: 12px;
-  padding: 18px 0;
+  gap: 16px;
+  padding: 26px 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -271,15 +285,15 @@
 /* ---------- Settings ---------- */
 .settings {
   display: grid;
-  grid-template-columns: 190px minmax(0, 720px);
-  gap: 36px;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 48px;
 }
 
 .settings__nav {
   position: sticky;
-  top: 24px;
+  top: 40px;
   display: grid;
-  gap: 2px;
+  gap: 6px;
   align-self: start;
 }
 
@@ -295,16 +309,19 @@
   color: var(--text);
 }
 
+/* Columns, not one stretched list: a setting stays close to its control. */
 .settings__sections {
-  display: grid;
-  gap: 20px;
+  columns: 2 520px;
+  column-gap: 32px;
 }
 
 .settings__section {
-  padding: 20px 22px 6px;
+  margin-bottom: 32px;
+  padding: 28px 30px 12px;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--panel);
+  break-inside: avoid;
   scroll-margin-top: 24px;
 }
 
@@ -314,7 +331,7 @@
 }
 
 .settings__section > p {
-  margin-bottom: 14px;
+  margin: 4px 0 20px;
   color: var(--text-muted);
 }
 
@@ -323,8 +340,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  min-height: 64px;
-  padding: 12px 0;
+  min-height: 76px;
+  padding: 16px 0;
   border-top: 1px solid var(--border);
 }
 
@@ -347,6 +364,10 @@
   width: 100px;
 }
 
+.setting .segmented__option {
+  flex: none;
+}
+
 .setting .meter {
   width: 210px;
 }
@@ -354,7 +375,7 @@
 /* ---------- Editor states reference ---------- */
 .states {
   display: grid;
-  gap: 36px;
+  gap: 56px;
 }
 
 .state h3 {
@@ -363,7 +384,7 @@
 }
 
 .state > p {
-  margin: 2px 0 14px;
+  margin: 6px 0 20px;
   color: var(--text-muted);
 }
 
@@ -375,7 +396,7 @@
 }
 
 .state__stage {
-  padding: 30px 24px;
+  padding: 40px 36px;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--canvas);
@@ -383,7 +404,7 @@
 
 .state__stack {
   display: grid;
-  gap: 14px;
+  gap: 24px;
 }
 
 .state__row {
@@ -405,7 +426,11 @@
 
 @media (max-width: 800px) {
   .page {
-    padding: 24px 16px 40px;
+    padding-block: 28px 48px;
+  }
+
+  .cards {
+    gap: 22px;
   }
 
   .widget-library {
@@ -424,7 +449,7 @@
   }
 
   .state__stage {
-    padding: 24px 14px;
+    padding: 28px 16px;
   }
 
   .state .section__grid > * {

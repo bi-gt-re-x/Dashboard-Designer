@@ -4,12 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Settings · Dashboard Studio</title>
+    <link rel="icon" href="../frontend/public/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;display=swap">
-    <link rel="stylesheet" href="./src/styles/globals.css">
-    <link rel="stylesheet" href="./src/styles/components.css">
-    <link rel="stylesheet" href="./src/styles/pages.css">
+    <link rel="stylesheet" href="../frontend/src/styles/globals.css">
+    <link rel="stylesheet" href="../frontend/src/styles/components.css">
+    <link rel="stylesheet" href="../frontend/src/styles/pages.css">
   </head>
   <body>
     <div class="app">
@@ -105,7 +106,7 @@
               <p>What you see when the app opens.</p>
               <div class="setting">
                 <label for="open-with"><span class="setting__name">Open with</span> <span class="setting__hint">The dashboard loaded at startup.</span></label>
-                <select class="select" id="open-with"><option>My Dashboard</option><option>Spring Semester</option><option>Daily Habits</option><option>Side Project</option><option>Last opened</option></select>
+                <select class="select" id="open-with"><option>My Dashboard</option><option>Spring Semester</option><option>Daily Habits</option><option>Side Project</option><option>Monthly Budget</option><option>Last opened</option></select>
               </div>
               <div class="setting">
                 <label for="start-preview"><span class="setting__name">Start in preview</span> <span class="setting__hint">Hide editing controls until you choose to edit.</span></label>
@@ -147,7 +148,7 @@
               </div>
               <div class="setting">
                 <label for="gap"><span class="setting__name">Space between widgets</span> <span class="setting__hint">In pixels.</span></label>
-                <input class="input" id="gap" type="number" value="18" min="0" max="48">
+                <input class="input" id="gap" type="number" value="26" min="0" max="48">
               </div>
               <div class="setting">
                 <label for="snap"><span class="setting__name">Snap to grid</span> <span class="setting__hint">Align widgets to columns as they move.</span></label>

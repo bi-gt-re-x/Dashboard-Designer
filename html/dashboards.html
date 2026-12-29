@@ -4,12 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>All Dashboards · Dashboard Studio</title>
+    <link rel="icon" href="../frontend/public/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;display=swap">
-    <link rel="stylesheet" href="./src/styles/globals.css">
-    <link rel="stylesheet" href="./src/styles/components.css">
-    <link rel="stylesheet" href="./src/styles/pages.css">
+    <link rel="stylesheet" href="../frontend/src/styles/globals.css">
+    <link rel="stylesheet" href="../frontend/src/styles/components.css">
+    <link rel="stylesheet" href="../frontend/src/styles/pages.css">
   </head>
   <body>
     <div class="app">
@@ -104,13 +105,13 @@
             </article>
 
             <article class="card">
-              <div class="card__error"><svg class="icon" aria-hidden="true"><use href="#icon-alert"></use></svg> Couldn't be loaded</div>
+              <svg class="thumb" style="--tone: var(--orange)" viewBox="0 0 320 180" aria-hidden="true"><use href="#thumb-finance"></use></svg>
               <div class="card__body">
                 <div class="card__title">
-                  <h3>Sales Overview</h3>
-                  <button class="button button--small" type="button" command="show-modal" commandfor="recover-dashboard">Recover</button>
+                  <h3><a href="index.html">Monthly Budget</a></h3>
+                  <button class="icon-button" type="button" aria-label="Monthly Budget actions" title="Monthly Budget actions" popovertarget="dashboard-menu"><svg class="icon" aria-hidden="true"><use href="#icon-more"></use></svg></button>
                 </div>
-                <p class="card__meta">3 problems in the saved configuration</p>
+                <p class="card__meta">5 widgets · Edited Apr 21</p>
               </div>
             </article>
 
@@ -252,7 +253,7 @@
           <pre class="code" tabindex="0" aria-label="Configuration preview">{
   "version": 1,
   "name": "My Dashboard",
-  "appearance": { "theme": "dark", "accent": "purple", "gap": 18 },
+  "appearance": { "theme": "dark", "accent": "purple", "gap": 26 },
   "widgets": [
     {
       "id": "widget-1",
@@ -268,37 +269,6 @@
           <button class="button" type="button" command="close" commandfor="export-dashboard">Cancel</button>
           <button class="button" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg> Copy</button>
           <button class="button button--primary" type="submit">Download JSON</button>
-        </footer>
-      </form>
-    </dialog>
-
-    <dialog class="dialog" id="recover-dashboard" aria-labelledby="recover-dashboard-title" closedby="any">
-      <header class="dialog__header">
-        <h2 id="recover-dashboard-title">This dashboard couldn't be loaded</h2>
-        <button class="icon-button" type="button" aria-label="Close" title="Close" command="close" commandfor="recover-dashboard"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
-      </header>
-      <form method="dialog">
-        <div class="dialog__body">
-          <div class="notice notice--danger">
-            <svg class="icon" aria-hidden="true"><use href="#icon-alert"></use></svg>
-            <div>
-              <strong>3 problems in the saved configuration</strong>
-              <ul>
-                <li>Widget 4 has an unknown type, “sales-map”.</li>
-                <li>Widget 6 is missing its layout.</li>
-                <li>Widget 7 is wider than the 12-column grid.</li>
-              </ul>
-            </div>
-          </div>
-          <div class="options">
-            <label class="option"><input type="radio" name="recover-with" checked><span><strong>Repair it</strong> <span class="hint">Remove widget 4 and give widgets 6 and 7 a default layout.</span></span></label>
-            <label class="option"><input type="radio" name="recover-with"><span><strong>Restore the last working version</strong> <span class="hint">Saved Apr 20, 4:15 PM.</span></span></label>
-            <label class="option"><input type="radio" name="recover-with"><span><strong>Start from the default dashboard</strong> <span class="hint">The broken configuration is kept as an export.</span></span></label>
-          </div>
-        </div>
-        <footer class="dialog__footer">
-          <button class="button" type="button" command="close" commandfor="recover-dashboard">Cancel</button>
-          <button class="button button--primary" type="submit">Recover</button>
         </footer>
       </form>
     </dialog>
@@ -330,7 +300,6 @@
       <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
       <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
       <symbol id="icon-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
-      <symbol id="icon-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
       <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
       <symbol id="icon-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
       <symbol id="icon-duplicate" viewBox="0 0 24 24"><path d="M15 12v6"/><path d="M12 15h6"/><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
@@ -364,6 +333,12 @@
         <rect class="thumb-block" x="213" y="16" width="91" height="148" rx="6"/><circle class="thumb-tone" cx="226" cy="33.3" r="3"/><rect class="thumb-ink" x="235" y="31.3" width="51.3" height="4" rx="2"/><circle class="thumb-tone" cx="226" cy="56.0" r="3"/><rect class="thumb-ink" x="235" y="54.0" width="37.1" height="4" rx="2"/><circle class="thumb-tone" cx="226" cy="78.7" r="3"/><rect class="thumb-ink" x="235" y="76.7" width="45.6" height="4" rx="2"/><circle class="thumb-tone" cx="226" cy="101.3" r="3"/><rect class="thumb-ink" x="235" y="99.3" width="31.4" height="4" rx="2"/><circle class="thumb-tone" cx="226" cy="124.0" r="3"/><rect class="thumb-ink" x="235" y="122.0" width="42.8" height="4" rx="2"/><circle class="thumb-tone" cx="226" cy="146.7" r="3"/><rect class="thumb-ink" x="235" y="144.7" width="51.3" height="4" rx="2"/>
         <rect class="thumb-block" x="16" y="97" width="90" height="67" rx="6"/><polyline class="thumb-line" points="26,140 49,126 73,130 96,112"/>
         <rect class="thumb-block" x="115" y="97" width="89" height="67" rx="6"/><rect class="thumb-ink" x="125" y="104.0" width="27.6" height="4" rx="2"/><rect class="thumb-item" x="125" y="112.0" width="69" height="5" rx="2"/><rect class="thumb-tone" x="125" y="112.0" width="55.2" height="5" rx="2"/><rect class="thumb-ink" x="125" y="132.5" width="27.6" height="4" rx="2"/><rect class="thumb-item" x="125" y="140.5" width="69" height="5" rx="2"/><rect class="thumb-tone" x="125" y="140.5" width="34.5" height="5" rx="2"/>
+      </symbol>
+      <symbol id="thumb-finance" viewBox="0 0 320 180">
+        <rect class="thumb-block" x="16" y="16" width="188" height="84" rx="6"/><polyline class="thumb-line" points="26,77 54,68 82,71 110,55 138,58 166,42 194,32"/>
+        <rect class="thumb-block" x="213" y="16" width="91" height="84" rx="6"/><circle class="thumb-track" cx="258.5" cy="58.0" r="28.0"/><circle class="thumb-ring" cx="258.5" cy="58.0" r="28.0" stroke-dasharray="113 176" transform="rotate(-90 258.5 58.0)"/>
+        <rect class="thumb-block" x="16" y="109" width="90" height="55" rx="6"/><rect class="thumb-ink" x="25" y="118" width="31.5" height="4" rx="2"/><rect class="thumb-tone" x="25" y="128" width="45" height="8" rx="2"/>
+        <rect class="thumb-block" x="115" y="109" width="189" height="55" rx="6"/><circle class="thumb-tone" cx="128" cy="122.2" r="3"/><rect class="thumb-ink" x="137" y="120.2" width="139.5" height="4" rx="2"/><circle class="thumb-tone" cx="128" cy="136.5" r="3"/><rect class="thumb-ink" x="137" y="134.5" width="100.8" height="4" rx="2"/><circle class="thumb-tone" cx="128" cy="150.8" r="3"/><rect class="thumb-ink" x="137" y="148.8" width="124" height="4" rx="2"/>
       </symbol>
     </svg>
   </body>

@@ -52,16 +52,21 @@
 /* ---------- Sidebar: widget library ---------- */
 .library {
   display: grid;
-  gap: 10px;
-  padding-top: 18px;
+  gap: 14px;
+  padding-top: 24px;
   border-top: 1px solid var(--border);
+}
+
+.library__groups {
+  display: grid;
+  gap: 12px;
 }
 
 .library__group summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 6px 4px;
+  padding: 10px 4px 8px;
   border-radius: 6px;
   color: var(--text-muted);
   cursor: pointer;
@@ -86,7 +91,7 @@
 
 .library__list {
   display: grid;
-  gap: 4px;
+  gap: 6px;
 }
 
 .library__item {
@@ -94,8 +99,8 @@
   align-items: center;
   gap: 12px;
   width: 100%;
-  min-height: 36px;
-  padding: 0 12px;
+  min-height: 40px;
+  padding: 0 14px;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   background: var(--surface-raised);
@@ -128,7 +133,7 @@
 
 .saved-layouts {
   margin-top: auto;
-  padding: 14px;
+  padding: 18px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
@@ -142,7 +147,7 @@
 
 /* ---------- Canvas toolbar ---------- */
 .main--editor {
-  padding: 0 18px 18px;
+  padding: 0 24px 24px;
 }
 
 .canvas-toolbar {
@@ -152,9 +157,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 2px;
-  margin: 0 -18px;
-  padding: 9px 18px;
+  gap: 4px;
+  margin: 0 -24px;
+  padding: 12px 24px;
   background: var(--bg);
 }
 
@@ -177,9 +182,9 @@
   --dots: 20px;
 
   container: canvas / inline-size;
-  max-width: 1400px;
+  max-width: 100%;
   margin-inline: auto;
-  padding: 24px;
+  padding: var(--canvas-padding);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background-color: var(--canvas);
@@ -187,10 +192,12 @@
   transition: max-width 250ms ease;
 }
 
+.canvas--tablet,
 .app:has(#device-tablet:checked) .canvas {
   max-width: 768px;
 }
 
+.canvas--mobile,
 .app:has(#device-mobile:checked) .canvas {
   max-width: 390px;
   padding: 16px;
@@ -213,13 +220,13 @@
 
 .app:has(#grid-small:checked) .canvas { --dots: 12px; }
 .app:has(#grid-large:checked) .canvas { --dots: 32px; }
-.app:has(#gap-small:checked) .canvas { --gap: 10px; }
-.app:has(#gap-large:checked) .canvas { --gap: 28px; }
-.app:has(#density-compact:checked) .canvas { --widget-padding: 12px; }
+.app:has(#gap-small:checked) .canvas { --gap: 14px; }
+.app:has(#gap-large:checked) .canvas { --gap: 38px; }
+.app:has(#density-compact:checked) .canvas { --widget-padding: 15px; }
 
 /* ---------- Sections ---------- */
 .section + .section {
-  margin-top: 22px;
+  margin-top: var(--section-gap);
 }
 
 .section__header {
@@ -227,7 +234,7 @@
   align-items: center;
   gap: 4px;
   min-height: 32px;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
 }
 
 .section__header h2 {
@@ -244,19 +251,20 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--gap, 18px);
+  gap: var(--gap);
 }
 
 /* Column guides, shown by the toolbar toggle. */
+.canvas--guides .section__grid::before,
 .app:has(#show-guides:checked) .section__grid::before {
-  --column: calc((100% - 11 * var(--gap, 18px)) / 12);
+  --column: calc((100% - 11 * var(--gap)) / 12);
 
   position: absolute;
   inset: -6px 0;
   background: repeating-linear-gradient(
     90deg,
     var(--accent-soft) 0 var(--column),
-    transparent var(--column) calc(var(--column) + var(--gap, 18px))
+    transparent var(--column) calc(var(--column) + var(--gap))
   );
   content: "";
   pointer-events: none;
@@ -264,7 +272,7 @@
 
 .add-section {
   width: 100%;
-  margin-top: 22px;
+  margin-top: var(--section-gap);
   border-style: dashed;
   background: transparent;
   color: var(--text-muted);
@@ -432,7 +440,7 @@
   display: grid;
   grid-column: span var(--span, 12);
   grid-template-columns: subgrid;
-  gap: var(--gap, 18px);
+  gap: var(--gap);
   padding: 30px 12px 12px;
   border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
   border-radius: 20px;
@@ -467,18 +475,18 @@
 }
 
 /* ---------- Preview: hides all editing controls ---------- */
-.app:has(#preview-mode:checked) {
+.app:is(.app--preview, :has(#preview-mode:checked)) {
   display: block;
   height: 100dvh;
   overflow-y: auto;
 }
 
-.app:has(#preview-mode:checked) :is(.topbar, .sidebar, .properties, .canvas-toolbar, .add-section, .widget__selection, .widget__select, .section__header .icon-button) {
+.app:is(.app--preview, :has(#preview-mode:checked)) :is(.topbar, .sidebar, .properties, .canvas-toolbar, .add-section, .widget__selection, .widget__select, .section__header .icon-button) {
   display: none;
 }
 
-.app:has(#preview-mode:checked) .main {
-  padding: 18px;
+.app:is(.app--preview, :has(#preview-mode:checked)) .main {
+  padding: 24px;
   overflow: visible;
 }
 
@@ -492,7 +500,7 @@
   translate: -50% 0;
 }
 
-.app:has(#preview-mode:checked) .exit-preview {
+.app:is(.app--preview, :has(#preview-mode:checked)) .exit-preview {
   display: inline-flex;
 }
 
@@ -500,7 +508,7 @@
 .properties {
   position: relative;
   grid-area: properties;
-  padding: 0 18px 24px;
+  padding: 0 24px 32px;
   border-left: 1px solid var(--border);
   background: var(--panel);
   overflow-y: auto;
@@ -520,7 +528,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding-top: 16px;
+  padding-top: 22px;
   color: var(--text-muted);
   font-size: 13px;
 }
@@ -531,8 +539,8 @@
 
 .properties__group {
   display: grid;
-  gap: 14px;
-  padding: 18px 0;
+  gap: 18px;
+  padding: 24px 0;
 }
 
 .properties__group + .properties__group {
@@ -708,9 +716,6 @@
     padding-inline: 12px;
   }
 
-  .canvas {
-    padding: 16px;
-  }
 }
 
 /* The device preview needs room to be meaningful. */
