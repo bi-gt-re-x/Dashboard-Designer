@@ -1,15 +1,8 @@
 import { create } from 'zustand'
 
-import { mockDashboard } from '../features/dashboard/data/mockDashboard.js'
+import { mockDashboard } from '../pages/dashboards/data/mockDashboard.js'
 import { notImplemented } from '../lib/utils.js'
 
-/**
- * Global editor state: the open dashboard and what is selected in it.
- * State only one component needs (open menus, active tab) stays in that component.
- *
- * Actions that change the dashboard should return new objects instead of editing
- * the old ones, and set hasUnsavedChanges to true. updateWidget shows the pattern.
- */
 export const useDashboardStore = create((set) => ({
   /** @type {import('../features/dashboard/types/dashboard.types.js').Dashboard} */
   dashboard: mockDashboard,
