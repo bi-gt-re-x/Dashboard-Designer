@@ -1,10 +1,10 @@
-import Providers from './providers.jsx'
-import AppRoutes from './routes.jsx'
+import { Routes, Route, Navigate } from 'react-router-dom';
+import Dashboard from '../pages/dashboard/DashboardsPage';
 
 export default function App() {
   return (
-    <Providers>
-      <AppRoutes />
-    </Providers>
+    <Routes>
+      <Route path="/dashboard" element={<Dashboard />}/>
+    </Routes>
   )
 }
